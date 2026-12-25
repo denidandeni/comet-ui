@@ -8,18 +8,19 @@
 
 .cu-label {
   font-size: var(--cu-text-sm);
-  color: var(--cu-muted-foreground);
+  color: var(--cu-foreground);
   font-weight: var(--cu-font-weight-medium);
   display: flex;
   align-items: center;
   gap: var(--cu-space-sm);
+  line-height: 1.375;
   font-family: inherit;
   margin-bottom: var(--cu-space-sm);
 }
 
 .cu-input, .cu-select, .cu-textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 0.25rem 0.625rem;
   border-radius: var(--cu-radius-md);
   border: 1px solid var(--cu-border);
   background-color: var(--cu-surface);
@@ -40,8 +41,8 @@
 }
 
 .cu-textarea {
-  min-height: 100px;
-  padding: var(--cu-space-md);
+  min-height: 4rem;
+  padding: 0.5rem 0.625rem;
   resize: vertical;
 }
 
@@ -50,7 +51,7 @@
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   user-select: none;
 }
 
@@ -60,12 +61,14 @@ select.cu-select {
   -moz-appearance: none;
   display: inline-flex;
   align-items: center;
-  padding-right: 2.5rem;
+  padding-inline-end: 2rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.75rem center;
+  background-position: right 0.5rem center;
   background-size: 1rem 1rem;
 }
+
+select.cu-select:dir(rtl) { background-position: left 0.5rem center; }
 
 select.cu-select::picker-icon,
 select.cu-select::-ms-expand {

@@ -162,7 +162,7 @@
         const numeric = cell.column.columnDef.meta?.numeric;
         const value = cell.getValue();
         const td = el('td', numeric ? 'cu-table-num' : '');
-        if (cell.column.id === 'status') td.appendChild(el('span', 'cu-badge', String(value)));
+        if (cell.column.id === 'status') td.appendChild(el('span', 'cu-badge ' + ({ Active: 'cu-badge-success', Away: 'cu-badge-warning' }[value] || 'cu-badge-secondary'), String(value)));
         else td.textContent = String(value);
         tr.appendChild(td);
       });

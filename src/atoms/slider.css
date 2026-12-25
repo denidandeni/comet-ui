@@ -1,0 +1,61 @@
+/* Atom: Slider
+   <input type="range" class="cu-slider" min="0" max="100" value="40" aria-label="Volume">
+   comet.js keeps --cu-value (percent) in step so the filled part follows the thumb. */
+
+.cu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cu-slider::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: var(--cu-radius-round);
+  background: linear-gradient(to right, var(--cu-primary) calc(var(--cu-value, 0) * 1%), var(--cu-muted) 0);
+}
+
+.cu-slider::-moz-range-track {
+  height: 0.25rem;
+  border-radius: var(--cu-radius-round);
+  background: var(--cu-muted);
+}
+
+.cu-slider::-moz-range-progress {
+  height: 0.25rem;
+  border-radius: var(--cu-radius-round);
+  background: var(--cu-primary);
+}
+
+.cu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: -0.3125rem;
+  border: 1px solid var(--cu-ring);
+  border-radius: 50%;
+  background: white;
+  transition: box-shadow 0.15s;
+}
+
+.cu-slider::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid var(--cu-ring);
+  border-radius: 50%;
+  background: white;
+}
+
+.cu-slider:focus-visible { outline: none; }
+.cu-slider:hover::-webkit-slider-thumb,
+.cu-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cu-ring) 35%, transparent); }
+.cu-slider:hover::-moz-range-thumb,
+.cu-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cu-ring) 35%, transparent); }
+.cu-slider:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Right-to-left: fill from the right */
+.cu-slider:dir(rtl)::-webkit-slider-runnable-track { background: linear-gradient(to left, var(--cu-primary) calc(var(--cu-value, 0) * 1%), var(--cu-muted) 0); }

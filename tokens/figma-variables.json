@@ -202,6 +202,86 @@
           }
         },
         {
+          "name": "color/chart/1/light",
+          "values": {
+            "neutral": "#0369a1",
+            "comet": "#0369a1",
+            "ocean": "#0369a1"
+          }
+        },
+        {
+          "name": "color/chart/1/dark",
+          "values": {
+            "neutral": "#0284c7",
+            "comet": "#0284c7",
+            "ocean": "#0284c7"
+          }
+        },
+        {
+          "name": "color/chart/2/light",
+          "values": {
+            "neutral": "#d97706",
+            "comet": "#d97706",
+            "ocean": "#d97706"
+          }
+        },
+        {
+          "name": "color/chart/2/dark",
+          "values": {
+            "neutral": "#d97706",
+            "comet": "#d97706",
+            "ocean": "#d97706"
+          }
+        },
+        {
+          "name": "color/chart/3/light",
+          "values": {
+            "neutral": "#0d9488",
+            "comet": "#0d9488",
+            "ocean": "#0d9488"
+          }
+        },
+        {
+          "name": "color/chart/3/dark",
+          "values": {
+            "neutral": "#0d9488",
+            "comet": "#0d9488",
+            "ocean": "#0d9488"
+          }
+        },
+        {
+          "name": "color/chart/4/light",
+          "values": {
+            "neutral": "#7c3aed",
+            "comet": "#7c3aed",
+            "ocean": "#7c3aed"
+          }
+        },
+        {
+          "name": "color/chart/4/dark",
+          "values": {
+            "neutral": "#8b5cf6",
+            "comet": "#8b5cf6",
+            "ocean": "#8b5cf6"
+          }
+        },
+        {
+          "name": "color/chart/5/light",
+          "values": {
+            "neutral": "#db2777",
+            "comet": "#db2777",
+            "ocean": "#db2777"
+          }
+        },
+        {
+          "name": "color/chart/5/dark",
+          "values": {
+            "neutral": "#db2777",
+            "comet": "#db2777",
+            "ocean": "#db2777"
+          }
+        },
+        {
           "name": "color/amber/50",
           "values": {
             "neutral": "#fffbeb",
@@ -620,25 +700,25 @@
         {
           "name": "h/btn",
           "values": {
-            "neutral": "2.5rem",
-            "comet": "2.5rem",
-            "ocean": "2.5rem"
+            "neutral": "2rem",
+            "comet": "2rem",
+            "ocean": "2rem"
           }
         },
         {
           "name": "h/header",
           "values": {
-            "neutral": "4.5rem",
-            "comet": "4.5rem",
-            "ocean": "4.5rem"
+            "neutral": "3.5rem",
+            "comet": "3.5rem",
+            "ocean": "3.5rem"
           }
         },
         {
           "name": "w/sidebar",
           "values": {
-            "neutral": "17.5rem",
-            "comet": "17.5rem",
-            "ocean": "17.5rem"
+            "neutral": "16rem",
+            "comet": "16rem",
+            "ocean": "16rem"
           }
         },
         {
@@ -1199,6 +1279,46 @@
             "Dark": "{color.amber.400}"
           },
           "description": "Warning text on warning-subtle or surface"
+        },
+        {
+          "name": "chart-1",
+          "values": {
+            "Light": "{color.chart.1.light}",
+            "Dark": "{color.chart.1.dark}"
+          },
+          "description": "Chart series 1. Use the five in order, never cycled"
+        },
+        {
+          "name": "chart-2",
+          "values": {
+            "Light": "{color.chart.2.light}",
+            "Dark": "{color.chart.2.dark}"
+          },
+          "description": "Chart series 2. Use the five in order, never cycled"
+        },
+        {
+          "name": "chart-3",
+          "values": {
+            "Light": "{color.chart.3.light}",
+            "Dark": "{color.chart.3.dark}"
+          },
+          "description": "Chart series 3. Use the five in order, never cycled"
+        },
+        {
+          "name": "chart-4",
+          "values": {
+            "Light": "{color.chart.4.light}",
+            "Dark": "{color.chart.4.dark}"
+          },
+          "description": "Chart series 4. Use the five in order, never cycled"
+        },
+        {
+          "name": "chart-5",
+          "values": {
+            "Light": "{color.chart.5.light}",
+            "Dark": "{color.chart.5.dark}"
+          },
+          "description": "Chart series 5. Use the five in order, never cycled"
         },
         {
           "name": "overlay",

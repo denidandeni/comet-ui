@@ -28,15 +28,16 @@
   background: var(--cu-surface);
   overflow: hidden;
 }
-.cu-settings-header { padding: var(--cu-space-lg) var(--cu-space-lg) 0; }
-.cu-settings-header h2 { margin: 0; font-size: var(--cu-text-lg); font-weight: var(--cu-font-weight-semibold); }
+.cu-settings-header { padding: var(--cu-space-md) var(--cu-space-md) 0; }
+.cu-settings-header h2 { margin: 0; font-size: var(--cu-text-base); font-weight: var(--cu-font-weight-medium); }
 .cu-settings-header p { margin: var(--cu-space-xs) 0 0; font-size: var(--cu-text-sm); color: var(--cu-muted-foreground); }
-.cu-settings-fields { display: flex; flex-direction: column; gap: var(--cu-space-md); padding: var(--cu-space-lg); }
+.cu-settings-fields { display: flex; flex-direction: column; gap: var(--cu-space-md); padding: var(--cu-space-md); }
+.cu-settings-header:has(+ .cu-settings-footer) { padding-bottom: var(--cu-space-md); }
 .cu-settings-footer {
   display: flex;
   justify-content: flex-end;
-  gap: var(--cu-space-md);
-  padding: var(--cu-space-md) var(--cu-space-lg);
+  gap: var(--cu-space-sm);
+  padding: 0.75rem var(--cu-space-md);
   border-top: 1px solid var(--cu-border);
   background: var(--cu-muted);
 }

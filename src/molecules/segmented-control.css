@@ -4,7 +4,7 @@
 .cu-segmented-control {
   display: inline-flex;
   background-color: var(--cu-muted);
-  padding: 4px;
+  padding: 3px;
   border-radius: var(--cu-radius-md);
 }
 
@@ -19,9 +19,10 @@
 
 .cu-segmented-label {
   display: inline-block;
-  padding: 6px 16px;
+  padding: 3px 10px;
+  line-height: 1.25rem;
   cursor: pointer;
-  border-radius: calc(var(--cu-radius-md) - 4px);
+  border-radius: calc(var(--cu-radius-md) - 3px);
   font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
   color: var(--cu-muted-foreground);

@@ -1,0 +1,11 @@
+/* Atom: Scroll area. Thin scrollbar in the theme colours; give it a height.
+   <div class="cu-scroll-area" tabindex="0" role="region" aria-label="Releases" style="height: 12rem">...</div> */
+
+.cu-scroll-area {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cu-border) transparent;
+}
+
+.cu-scroll-area:focus-visible { outline: 2px solid var(--cu-ring); outline-offset: 2px; }

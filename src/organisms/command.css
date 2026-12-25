@@ -1,0 +1,72 @@
+/* Organism: Command palette. Type to filter, arrows to move, Enter to run.
+   <dialog class="cu-dialog cu-command-dialog" id="cmd" aria-label="Command palette" data-cu-hotkey="k">
+     <div class="cu-command" data-cu-command>
+       <div class="cu-command-search"><svg class="cu-icon">...</svg><input class="cu-command-input" placeholder="Search" aria-label="Search commands"></div>
+       <div class="cu-command-list">
+         <div class="cu-command-group"><p class="cu-command-heading">Pages</p>
+           <button type="button" class="cu-command-item" data-value="home">Home <span class="cu-dropdown-shortcut">G H</span></button>
+         </div>
+         <p class="cu-command-empty" hidden>No results.</p>
+       </div>
+     </div>
+   </dialog>
+   data-keywords="logout exit" on an item adds words it can be found by.
+   data-cu-hotkey="k" opens it with Ctrl/Cmd+K. Choosing an item closes the dialog and
+   sends cu:command with detail.value. .cu-command also works outside a dialog. */
+
+.cu-command { display: flex; flex-direction: column; width: 100%; overflow: hidden; border-radius: var(--cu-radius-lg); background: var(--cu-surface); color: var(--cu-foreground); font-size: var(--cu-text-sm); }
+
+dialog.cu-command-dialog {
+  max-width: 32rem;
+  margin-top: 15vh;
+  padding: 0;
+}
+
+.cu-command-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--cu-border);
+  color: var(--cu-subtle-foreground);
+}
+.cu-command-search .cu-icon { width: 1rem; height: 1rem; }
+
+.cu-command-input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cu-foreground);
+  font: inherit;
+}
+
+.cu-command-list { max-height: 18rem; padding: 0.25rem; overflow-y: auto; }
+.cu-command-group + .cu-command-group { margin-top: 0.25rem; padding-top: 0.25rem; border-top: 1px solid var(--cu-border); }
+.cu-command-heading { margin: 0; padding: 0.375rem 0.5rem; font-size: var(--cu-text-xs); font-weight: var(--cu-font-weight-medium); color: var(--cu-muted-foreground); }
+
+.cu-command-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: var(--cu-radius-md);
+  background: transparent;
+  color: var(--cu-foreground);
+  font: inherit;
+  line-height: 1.25rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cu-command-item .cu-icon { width: 1rem; height: 1rem; color: var(--cu-muted-foreground); }
+.cu-command-item.is-active { background: var(--cu-muted); }
+.cu-command-item:disabled { opacity: 0.5; cursor: not-allowed; }
+.cu-command-item[hidden],
+.cu-command-group[hidden],
+.cu-command-empty[hidden] { display: none; }
+.cu-command-empty { margin: 0; padding: 1.5rem; text-align: center; color: var(--cu-muted-foreground); }

@@ -17,14 +17,14 @@
   font-size: var(--cu-text-sm);
   pointer-events: none;
   height: 100%;
-  padding: 0 var(--cu-space-md);
+  padding: 0 0.625rem;
 }
 
-.cu-input-prefix { left: 0; }
-.cu-input.cu-has-prefix { padding-left: 2.75rem; }
+.cu-input-prefix { inset-inline-start: 0; }
+.cu-input.cu-has-prefix { padding-inline-start: 2.125rem; }
 
-.cu-input-suffix { right: 0; }
-.cu-input.cu-has-suffix { padding-right: 40px; }
+.cu-input-suffix { inset-inline-end: 0; }
+.cu-input.cu-has-suffix { padding-inline-end: 2.125rem; }
 
 /* Interactive Affix (like Password Toggle) */
 .cu-password-toggle {

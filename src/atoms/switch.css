@@ -11,9 +11,9 @@
 .cu-switch-input { position: absolute; opacity: 0; width: 0; height: 0; }
 
 .cu-switch-track {
-  width: 40px;
-  height: 22px;
-  background-color: var(--cu-border);
+  width: 2rem;
+  height: 1.125rem;
+  background-color: var(--cu-border-strong);
   border-radius: 99px;
   transition: all 0.3s;
   position: relative;
@@ -21,10 +21,10 @@
 
 .cu-switch-thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 0.875rem;
+  height: 0.875rem;
   background-color: var(--cu-white);
   border-radius: 50%;
   transition: all 0.3s;
@@ -32,7 +32,7 @@
 }
 
 .cu-switch-input:checked + .cu-switch-track { background-color: var(--cu-primary); }
-.cu-switch-input:checked + .cu-switch-track .cu-switch-thumb { transform: translateX(18px); }
+.cu-switch-input:checked + .cu-switch-track .cu-switch-thumb { transform: translateX(0.875rem); }
 
 /* States */
 .cu-switch-input:focus-visible + .cu-switch-track {
@@ -44,3 +44,6 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Right-to-left: the thumb travels the other way */
+.cu-switch-input:checked + .cu-switch-track .cu-switch-thumb:dir(rtl) { transform: translateX(-0.875rem); }

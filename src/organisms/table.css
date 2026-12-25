@@ -30,7 +30,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--cu-space-sm);
-  padding: var(--cu-space-md);
+  padding: 0.75rem;
   border-bottom: 1px solid var(--cu-border);
 }
 
@@ -57,8 +57,9 @@
 
 .cu-table th,
 .cu-table td {
-  padding: 0.75rem 1rem;
-  text-align: left;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.25rem;
+  text-align: start;
   vertical-align: middle;
   border-bottom: 1px solid var(--cu-border);
 }
@@ -69,6 +70,7 @@
   font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
   white-space: nowrap;
+  height: 2.5rem;
 }
 
 .cu-table tbody tr:last-child td {
@@ -85,7 +87,8 @@
 
 .cu-table-compact th,
 .cu-table-compact td {
-  padding: 0.5rem 0.75rem;
+  height: auto;
+  padding: 0.25rem 0.75rem;
 }
 
 .cu-table-sticky thead th {
@@ -95,7 +98,7 @@
 }
 
 .cu-table .cu-table-num {
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
@@ -136,8 +139,8 @@
 .cu-table-sort-icon::before,
 .cu-table-sort-icon::after {
   content: '';
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
+  border-inline-start: 4px solid transparent;
+  border-inline-end: 4px solid transparent;
   opacity: 0.35;
 }
 
@@ -155,7 +158,7 @@
 }
 
 .cu-table-empty td {
-  padding: var(--cu-space-xxl) var(--cu-space-md);
+  padding: var(--cu-space-lg) var(--cu-space-md);
   text-align: center;
   color: var(--cu-muted-foreground);
 }
@@ -170,7 +173,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--cu-space-sm);
-  padding: var(--cu-space-sm) var(--cu-space-md);
+  padding: var(--cu-space-sm) 0.75rem;
   border-top: 1px solid var(--cu-border);
   font-size: var(--cu-text-sm);
   color: var(--cu-muted-foreground);

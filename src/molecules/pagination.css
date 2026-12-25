@@ -1,14 +1,14 @@
 /* Molecule: Pagination */
 
 /* Pagination */
-.cu-pagination { display: flex; gap: var(--cu-space-xs); font-family: inherit; }
+.cu-pagination { display: flex; gap: 0.125rem; font-family: inherit; }
 .cu-pagination-item {
   height: 32px;
   min-width: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--cu-radius-sm);
+  border-radius: var(--cu-radius-md);
   font-size: var(--cu-text-sm);
   cursor: pointer;
   transition: all 0.2s;

@@ -23,5 +23,5 @@
 
 .cu-skeleton-text { height: 0.875rem; width: 100%; }
 .cu-skeleton-title { height: 1.25rem; width: 40%; }
-.cu-skeleton-circle { width: 2.5rem; height: 2.5rem; border-radius: var(--cu-radius-round); }
+.cu-skeleton-circle { width: 2rem; height: 2rem; border-radius: var(--cu-radius-round); }
 .cu-skeleton-rect { height: 6rem; width: 100%; border-radius: var(--cu-radius-md); }

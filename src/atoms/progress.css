@@ -12,7 +12,7 @@
 .cu-progress {
   position: relative;
   width: 100%;
-  height: 0.5rem;
+  height: 0.25rem;
   overflow: hidden;
   border-radius: var(--cu-radius-round);
   background-color: var(--cu-muted);
@@ -26,8 +26,8 @@
   transition: width 0.3s ease;
 }
 
-.cu-progress-sm { height: 0.25rem; }
-.cu-progress-lg { height: 0.75rem; }
+.cu-progress-sm { height: 0.125rem; }
+.cu-progress-lg { height: 0.5rem; }
 
 .cu-progress-success .cu-progress-bar { background-color: var(--cu-success); }
 .cu-progress-warning .cu-progress-bar { background-color: var(--cu-warning); }
@@ -46,3 +46,6 @@
   font-size: var(--cu-text-sm);
   color: var(--cu-muted-foreground);
 }
+
+/* Right-to-left: the indeterminate bar runs the other way */
+.cu-progress-indeterminate:dir(rtl) { transform: scaleX(-1); }

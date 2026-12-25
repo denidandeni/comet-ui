@@ -12,8 +12,8 @@
   color: var(--cu-muted-foreground);
   font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
-  width: 40px;
-  height: 40px;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
 }
 
@@ -26,9 +26,9 @@
 .cu-avatar-indicator {
   position: absolute;
   bottom: 0;
-  right: 0;
-  width: 12px;
-  height: 12px;
+  inset-inline-end: 0;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: var(--cu-radius-round);
   border: 2px solid var(--cu-surface);
   z-index: 1;
@@ -43,3 +43,12 @@
   position: relative;
   display: inline-flex;
 }
+
+/* Sizes */
+.cu-avatar-sm { width: 1.5rem; height: 1.5rem; font-size: var(--cu-text-2xs); }
+.cu-avatar-lg { width: 2.5rem; height: 2.5rem; }
+
+/* Group: overlapping avatars. Put a last .cu-avatar with "+3" for the rest. */
+.cu-avatar-group { display: inline-flex; }
+.cu-avatar-group .cu-avatar { font-size: var(--cu-text-xs); box-shadow: 0 0 0 2px var(--cu-surface); }
+.cu-avatar-group .cu-avatar + .cu-avatar { margin-inline-start: -0.5rem; }

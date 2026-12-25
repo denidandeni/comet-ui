@@ -15,7 +15,8 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: var(--cu-space-md) 0;
+  padding: 0.625rem 0;
+  line-height: 1.25rem;
   text-decoration: none;
   background: none;
   border: none;
@@ -24,7 +25,7 @@
   color: var(--cu-foreground);
   font-family: inherit;
   font-size: var(--cu-text-sm);
-  text-align: left;
+  text-align: start;
   transition: all 0.2s ease;
 }
 
@@ -42,7 +43,7 @@
 }
 
 .cu-accordion-content {
-  padding-bottom: var(--cu-space-md);
+  padding-bottom: 0.625rem;
   color: var(--cu-muted-foreground);
   display: none;
   font-size: var(--cu-text-sm);
@@ -68,7 +69,7 @@
 }
 
 .cu-accordion-card .cu-accordion-header {
-  padding: var(--cu-space-md);
+  padding: 0.625rem 0.75rem;
   border-bottom: 1px solid transparent;
 }
 
@@ -82,7 +83,7 @@
 }
 
 .cu-accordion-card .cu-accordion-content {
-  padding: var(--cu-space-md);
+  padding: 0.625rem 0.75rem;
 }
 
 .cu-accordion-header:focus-visible {

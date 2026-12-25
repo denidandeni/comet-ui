@@ -1,0 +1,36 @@
+/* Molecule: Popover and Menu, both on the native popover API (light dismiss and Esc for free).
+   <button class="cu-btn cu-btn-outline" popovertarget="pop-1">Open</button>
+   <div class="cu-popover" id="pop-1" popover>...any content...</div>
+
+   comet.js places it next to its trigger. Placement: data-cu-placement="bottom-start" (default),
+   "bottom-end", "top-start" or "top-end". It flips when there is no room.
+
+   Menu surface, shared by Context menu and Menubar. Context menu: put data-cu-context-menu="menu-1"
+   on the area to right-click, and tabindex="0" so Shift+F10 opens it too. Choosing an item sends
+   cu:select with detail.value.
+   <div class="cu-menu" id="menu-1" popover role="menu">
+     <button class="cu-dropdown-item" role="menuitem">Rename <span class="cu-dropdown-shortcut">F2</span></button>
+     <div class="cu-dropdown-divider"></div>
+   </div> */
+
+.cu-popover,
+.cu-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-md);
+  background: var(--cu-surface);
+  color: var(--cu-foreground);
+  box-shadow: var(--cu-shd-pop);
+  font-family: var(--cu-font-family-default);
+  font-size: var(--cu-text-sm);
+}
+
+.cu-popover { width: 18rem; max-width: calc(100vw - 1rem); padding: 0.625rem; line-height: 1.25rem; }
+.cu-popover:popover-open { display: flex; flex-direction: column; gap: 0.625rem; }
+.cu-menu { min-width: 12rem; padding: 0.25rem; overflow: hidden; }
+
+.cu-popover-title { margin: 0; font-weight: var(--cu-font-weight-medium); }
+.cu-popover-description { margin: 0; color: var(--cu-muted-foreground); }
+.cu-popover-title + .cu-popover-description { margin-top: -0.5rem; }

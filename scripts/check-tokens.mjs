@@ -64,11 +64,17 @@ const legacyClasses = new Set([...classesIn('src/legacy.css')].filter((c) => !de
 
 for (const f of htmlFiles) {
   const html = read(join(root, f));
+  // A page may define its own layout classes in <style>, but not cu- ones.
+  const own = new Set(
+    [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)]
+      .flatMap((m) => [...m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((c) => c[1]))
+      .filter((c) => !c.startsWith('cu-'))
+  );
   const missing = new Map();
   const deprecated = new Map();
   for (const m of html.matchAll(/class="([^"]*)"/g)) {
     for (const c of m[1].split(/\s+/)) {
-      if (!c || EXTERNAL_CLASSES.has(c) || definedClasses.has(c)) continue;
+      if (!c || EXTERNAL_CLASSES.has(c) || definedClasses.has(c) || own.has(c)) continue;
       const bucket = legacyClasses.has(c) ? deprecated : missing;
       bucket.set(c, (bucket.get(c) ?? 0) + 1);
     }

@@ -4,13 +4,13 @@
 .cu-radio-card {
   display: flex;
   align-items: flex-start;
-  padding: var(--cu-space-md);
+  padding: 0.625rem;
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-md);
   cursor: pointer;
   background: var(--cu-surface);
   transition: border-color 0.2s;
-  gap: var(--cu-space-md);
+  gap: var(--cu-space-sm);
   margin-bottom: var(--cu-space-sm);
 }
 

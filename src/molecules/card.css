@@ -5,7 +5,8 @@
   background-color: var(--cu-surface);
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-lg);
-  padding: var(--cu-space-lg);
+  --cu-card-pad: 1rem;
+  padding: var(--cu-card-pad);
   box-shadow: var(--cu-shd-btn);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   font-family: inherit;
@@ -25,3 +26,66 @@
   outline: 2px solid var(--cu-ring);
   outline-offset: 2px;
 }
+
+/* Parts, all optional:
+   <div class="cu-card">
+     <div class="cu-card-header">
+       <h3 class="cu-card-title">Title</h3>
+       <p class="cu-card-description">One line of context.</p>
+       <div class="cu-card-action"><button class="cu-btn cu-btn-outline cu-btn-sm">Open</button></div>
+     </div>
+     ...content...
+     <div class="cu-card-footer">...</div>
+   </div> */
+.cu-card-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem var(--cu-space-md);
+  align-items: start;
+  margin-bottom: var(--cu-card-pad);
+}
+
+.cu-card-title {
+  grid-column: 1;
+  margin: 0;
+  font-size: var(--cu-text-base);
+  font-weight: var(--cu-font-weight-medium);
+  line-height: 1.375;
+  color: var(--cu-foreground);
+}
+
+.cu-card-description {
+  grid-column: 1;
+  margin: 0;
+  font-size: var(--cu-text-sm);
+  line-height: 1.25rem;
+  color: var(--cu-muted-foreground);
+}
+
+.cu-card-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.cu-card-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--cu-space-sm);
+  margin: var(--cu-card-pad) calc(var(--cu-card-pad) * -1) calc(var(--cu-card-pad) * -1);
+  padding: var(--cu-card-pad);
+  border-top: 1px solid var(--cu-border);
+  border-radius: 0 0 var(--cu-radius-lg) var(--cu-radius-lg);
+  background-color: color-mix(in srgb, var(--cu-muted) 50%, transparent);
+}
+
+.cu-card-sm { --cu-card-pad: 0.75rem; }
+.cu-card-sm .cu-card-title { font-size: var(--cu-text-sm); }
+
+/* Filled with the brand colour. One per page, for the thing that matters most. */
+.cu-card-brand {
+  border-color: transparent;
+  background-color: var(--cu-primary);
+  color: var(--cu-primary-foreground);
+}
+.cu-card-brand .cu-card-title { color: inherit; }
+.cu-card-brand .cu-card-description { color: inherit; opacity: 0.85; }

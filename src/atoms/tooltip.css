@@ -5,13 +5,13 @@
 .cu-tooltip-content {
   visibility: hidden;
   position: absolute;
-  bottom: 120%;
+  bottom: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
   background: var(--cu-inverse);
   color: var(--cu-inverse-foreground);
-  padding: 8px 12px;
-  border-radius: var(--cu-radius-md);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--cu-radius-sm);
   font-size: var(--cu-text-xs);
   z-index: var(--cu-z-tooltip);
   opacity: 0;
@@ -21,4 +21,7 @@
   min-width: max-content;
   font-family: inherit;
 }
-.cu-tooltip:hover .cu-tooltip-content { visibility: visible; opacity: 1; }
+/* Near the right edge of the page */
+.cu-tooltip-end .cu-tooltip-content { inset-inline: auto 0; transform: none; }
+.cu-tooltip:hover .cu-tooltip-content,
+.cu-tooltip:focus-within .cu-tooltip-content { visibility: visible; opacity: 1; }

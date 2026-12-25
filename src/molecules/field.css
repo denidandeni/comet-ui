@@ -11,7 +11,7 @@
 .cu-field {
   display: flex;
   flex-direction: column;
-  gap: var(--cu-space-xs);
+  gap: var(--cu-space-sm);
 }
 
 .cu-field > .cu-label { margin-bottom: 0; }
