@@ -1,0 +1,27 @@
+/* Molecule: Split button. One main action, plus a small button that opens related ones.
+   <div class="cu-split-btn" role="group" aria-label="Publish">
+     <button type="button" class="cu-btn cu-btn-primary">Publish</button>
+     <button type="button" class="cu-btn cu-btn-primary cu-btn-icon" popovertarget="publish-menu" aria-label="More publish options"><svg class="cu-icon">...</svg></button>
+   </div>
+   <div class="cu-menu" id="publish-menu" popover role="menu" data-cu-placement="bottom-end">
+     <button class="cu-dropdown-item" role="menuitem" data-value="schedule">Schedule</button>
+   </div>
+   Use the same button variant and size on both halves. The menu sends cu:select. */
+
+.cu-split-btn { display: inline-flex; }
+
+.cu-split-btn > .cu-btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.cu-split-btn > .cu-btn:last-child { border-start-start-radius: 0; border-end-start-radius: 0; }
+
+/* The line between the halves follows the text colour, so it shows on every variant */
+.cu-split-btn > .cu-btn:last-child { border-inline-start-color: color-mix(in srgb, currentColor 25%, transparent); }
+.cu-split-btn > .cu-btn-outline:first-child,
+.cu-split-btn > .cu-btn-secondary:first-child { border-inline-end-width: 0; }
+
+.cu-split-btn > .cu-btn:focus-visible { position: relative; z-index: 1; }
+
+/* The arrow half stays lit while its menu is open */
+.cu-split-btn > .cu-btn-primary[aria-expanded="true"] { background-color: var(--cu-primary-hover); }
+.cu-split-btn > .cu-btn-outline[aria-expanded="true"],
+.cu-split-btn > .cu-btn-secondary[aria-expanded="true"],
+.cu-split-btn > .cu-btn-ghost[aria-expanded="true"] { background-color: var(--cu-muted); }

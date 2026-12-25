@@ -9,7 +9,7 @@
  * topbar menu, app shell sidebar, dismissible alerts, searchbar, quantity input, file upload,
  * datepicker + calendar, toast, tabs, OTP input, data table (sort, filter, paginate), toggle,
  * slider, popover, context menu, menubar, command palette, code copy, carousel, resizable panels,
- * message scroller and questionnaire. Right-to-left: set dir="rtl" on any element.
+ * message scroller, questionnaire, chips and masonry grid. Right-to-left: set dir="rtl" on any element.
  */
 (function () {
   'use strict';
@@ -234,6 +234,16 @@
   function onDismiss(e) {
     var b = e.target.closest('[data-cu-dismiss]');
     if (!b) return false;
+    var chip = b.closest('.cu-chip');
+    if (chip) {
+      // Keep the keyboard position: move to the next chip's remove button, or the previous one
+      var list = chip.parentElement ? qa('.cu-chip [data-cu-dismiss]', chip.parentElement) : [], at = list.indexOf(b);
+      var next = list[at + 1] || list[at - 1];
+      emit(chip, 'cu:dismiss', { value: chip.getAttribute('data-value') });
+      chip.remove();
+      if (next) next.focus();
+      return true;
+    }
     var target = b.closest('.cu-alert, .cu-toast');
     if (target) { removeAnimated(target); emit(target, 'cu:dismiss'); }
     return true;
@@ -886,20 +896,20 @@
     return false;
   }
 
-  // ---------- toggle + toggle group ----------
+  // ---------- toggle + toggle group (also chips, and media cards you can pick) ----------
   function onToggleClick(e) {
-    var t = e.target.closest('.cu-toggle');
+    var t = e.target.closest('.cu-toggle, .cu-chip[aria-pressed], .cu-media-card-link[aria-pressed]');
     if (!t || t.disabled) return false;
     var group = t.closest('[data-cu-toggle-group]');
     if (!group && !t.hasAttribute('data-cu-toggle')) return false;
     var on = t.getAttribute('aria-pressed') !== 'true';
     if (group && group.getAttribute('data-cu-toggle-group') !== 'multiple' && on) {
-      qa('.cu-toggle', group).forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      qa('[aria-pressed]', group).forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
     }
     t.setAttribute('aria-pressed', on ? 'true' : 'false');
     var host = group || t;
     emit(host, 'cu:toggle', { pressed: on, value: t.value || t.getAttribute('data-value') || null,
-      values: group ? qa('.cu-toggle[aria-pressed="true"]', group).map(function (o) { return o.value || o.getAttribute('data-value'); }) : null });
+      values: group ? qa('[aria-pressed="true"]', group).map(function (o) { return o.value || o.getAttribute('data-value'); }) : null });
     return true;
   }
 
@@ -1395,6 +1405,46 @@
     });
   }
 
+  // ---------- masonry ----------
+  function masonryInit(root) {
+    if (!window.ResizeObserver) return; // stays a normal grid
+    var grids = qa('[data-cu-masonry]', root);
+    if (root.matches && root.matches('[data-cu-masonry]')) grids.push(root);
+    grids.forEach(function (grid) {
+      if (grid._cuMasonry) return;
+      grid._cuMasonry = true;
+      var frame = 0;
+      function pack() {
+        frame = 0;
+        grid.classList.add('is-packed');
+        var kids = Array.prototype.slice.call(grid.children);
+        kids.forEach(function (k) { k.style.gridArea = ''; }); // so old positions cannot add columns
+        var cs = getComputedStyle(grid), gap = num(cs.columnGap, 16), row = 2;
+        var ends = cs.gridTemplateColumns.split(' ').map(function () { return 0; });
+        var heights = kids.map(function (k) { return k.getBoundingClientRect().height; }); // read all, then write
+        kids.forEach(function (k, i) {
+          if (!heights[i]) return; // hidden
+          var col = ends.indexOf(Math.min.apply(null, ends)); // the shortest column, first one on a tie
+          var start = ends[col] ? ends[col] + Math.round(gap / row) : 0, span = Math.ceil(heights[i] / row);
+          k.style.gridArea = (start + 1) + ' / ' + (col + 1) + ' / span ' + span;
+          ends[col] = start + span;
+        });
+      }
+      function queue() { if (!frame) frame = requestAnimationFrame(pack); }
+      var ro = new ResizeObserver(queue);
+      ro.observe(grid); // the number of columns may change
+      Array.prototype.forEach.call(grid.children, function (k) { ro.observe(k); });
+      new MutationObserver(function (list) {
+        list.forEach(function (m) {
+          m.addedNodes.forEach(function (n) { if (n.nodeType === 1) ro.observe(n); });
+          m.removedNodes.forEach(function (n) { if (n.nodeType === 1) ro.unobserve(n); });
+        });
+        queue();
+      }).observe(grid, { childList: true });
+      pack();
+    });
+  }
+
   // ---------- init + event wiring ----------
   function init(root) {
     root = root || doc;
@@ -1413,6 +1463,7 @@
     carouselInit(root);
     scrollerInit(root);
     qInit(root);
+    masonryInit(root);
     qa('.cu-slider', root).forEach(syncSlider);
     commandInit(root);
     qa('[data-cu-resizable] > .cu-resizable-handle', root).forEach(function (h) {

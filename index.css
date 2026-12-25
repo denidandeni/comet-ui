@@ -18,5 +18,6 @@
       Remove legacy.css once your project uses the current names. */
 @import url('./src/layout.css') layer(cu.utilities);
 @import url('./src/utilities.css') layer(cu.utilities);
+@import url('./src/page-grid.css') layer(cu.utilities);
 @import url('./src/responsive.css') layer(cu.utilities);
 @import url('./src/legacy.css') layer(cu.utilities);

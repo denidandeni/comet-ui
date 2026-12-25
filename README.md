@@ -27,13 +27,13 @@ With a bundler: `import 'comet-ui/comet.min.css'; import 'comet-ui/comet.min.js'
 
 | File | What it is | Size (min / gzip) |
 | --- | --- | --- |
-| `comet.min.css` | Everything: tokens, components, utilities | 135 kB / 21 kB |
-| `core.min.css` | Foundation only: tokens, reset, typography, layout, utilities. Budget 30 kB | 26 kB / 5 kB |
-| `components.min.css` | Components and templates only | 98 kB / 15 kB |
+| `comet.min.css` | Everything: tokens, components, utilities | 143 kB / 22 kB |
+| `core.min.css` | Foundation only: tokens, reset, typography, layout, utilities. Budget 30 kB | 28 kB / 5 kB |
+| `components.min.css` | Components and templates only | 103 kB / 16 kB |
 | `brands/<name>.css` | One brand each (already inside `comet.min.css`) | 1 kB |
-| `comet.min.js` | Behaviour (table, toast, datepicker, tabs...) | 43 kB |
+| `comet.min.js` | Behaviour (table, toast, datepicker, tabs...) | 45 kB |
 | `tailwind.css` | Tailwind v4 preset: `@import "comet-ui/tailwind.css"` | 3 kB |
-| `llms.txt` | Guide for AI agents, generated from the tokens | 34 kB |
+| `llms.txt` | Guide for AI agents, generated from the tokens | 39 kB |
 
 `npm run build` creates `dist/`. Source files are plain CSS, so `index.css` also works with no build step.
 
@@ -89,11 +89,28 @@ Most components are CSS only. These need `src/comet.js` (no dependencies, no bui
 | Questionnaire | `data-cu-questionnaire` | One question at a time, `cu:questionnaire` event |
 | Command | `data-cu-command`, `data-cu-hotkey` | Filter, arrow keys, `cu:command` event |
 | Toggle | `data-cu-toggle`, `data-cu-toggle-group` | `aria-pressed`, `cu:toggle` event |
+| Chip | `data-cu-toggle-group`, `data-cu-dismiss` | Choose one or several (`cu:toggle`), or remove (`cu:dismiss`) |
+| Media card | `data-cu-toggle` on its link button | Pick a card, `cu:toggle` event |
+| Split button | `popovertarget` | Opens a menu, `cu:select` event |
+| Masonry grid | `data-cu-masonry` | Packs items, and again when one is added or changes size |
 | Slider | `.cu-slider` | Fills the track up to the value |
 | App shell | `data-cu-shell-collapse` | Collapses the sidebar to icons |
 | Hover card, Collapsible, Item, Scroll area, Stepper, Chart, Checkbox, Spinner, Skeleton, Progress, Empty state, Stats card | none | CSS only |
 
 Call `CometUI.init(container)` after inserting markup dynamically.
+
+## Page grid
+
+```html
+<div class="cu-page">
+  <div class="cu-page-grid">
+    <div class="cu-col-tablet-4 cu-col-desktop-6">Half</div>
+    <div class="cu-col-tablet-4 cu-col-desktop-6">Half</div>
+  </div>
+</div>
+```
+
+4 columns on mobile, 8 from 640px and 12 from 1024px, measured on `.cu-page` instead of the window. A size you leave out is full width.
 
 ## Compared with shadcn/ui
 
@@ -101,7 +118,7 @@ Comet UI has an equivalent for all 66 components on ui.shadcn.com (checked 10 No
 
 Small charts are plain HTML. For axes and tooltips, `.cu-chart` themes [TanStack Charts](https://tanstack.com/charts) (optional, `npm install @tanstack/charts`). Direction is the `dir` attribute.
 
-Only in Comet UI: Searchbar, Quantity input, File upload, Stats card, Radio card, Segmented control, Stepper, and the App shell, Auth and Settings templates.
+Only in Comet UI: Searchbar, Quantity input, File upload, Stats card, Radio card, Segmented control, Stepper, Split button, Chip, Media card, Masonry grid, and the App shell, Auth and Settings templates.
 
 ## Themes and brands
 

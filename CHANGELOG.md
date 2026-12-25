@@ -8,6 +8,8 @@ Sizes now follow shadcn/ui. The rules and every old and new size are in `docs/co
 
 ### Added
 - **Components:** Popover, Hover card, Context menu, Command palette, Alert dialog, Slider, Toggle and Toggle group, Item, Collapsible, Scroll area, Stepper, Chart (columns, donut, legend), Code block, Calendar (inline datepicker), Menubar, Navigation menu, Carousel, Resizable panels.
+- **Page grid:** `cu-page` and `cu-page-grid` give a page 4, 8 or 12 columns by the width of its container, with `cu-col-{size}-N`, `cu-offset-{size}-N` and `cu-page-grid-guides` to see the columns.
+- **Media and filters:** Split button, Chip (filter or removable), Media card (open or pick, tile or row) and Masonry grid (`data-cu-masonry`).
 - **Chat components:** Bubble, Message, Attachment, Marker, Trace, Message scroller (`CometUI.scroller()`) and Questionnaire.
 - **TanStack Charts:** `.cu-chart` themes `@tanstack/charts`, an optional peer dependency that is never bundled.
 - **Right-to-left:** set `dir="rtl"` on any element. Arrow keys in tabs, carousel, menubar and resizable follow it.

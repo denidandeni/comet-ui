@@ -87,6 +87,10 @@ Checked on 25 December 2026 against the [official shadcn/ui components](https://
 | Carousel | CSS scroll snap, 32px buttons |
 | Resizable | Drag or arrow keys |
 | Calendar, Code block | Inline datepicker; code with a copy button |
+| Split button | Not in shadcn as its own component. Two buttons of the same variant, with the shared menu |
+| Chip | Not in shadcn. 28px high, small 24px |
+| Media card | Not in shadcn. 14px title, 12px details, actions on hover or focus |
+| Masonry grid | Not in shadcn. Keeps the HTML order |
 | Chat set | Bubble, message, attachment, marker, trace, message scroller, questionnaire |
 
 Existing components also gained parts: card header, title, action and footer, a brand card, avatar sizes and groups, soft warning and danger badges, a menu label and shortcut, and a sidebar that collapses to icons.

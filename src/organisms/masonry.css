@@ -1,0 +1,24 @@
+/* Organism: Masonry grid. Packs items of different heights without gaps between rows.
+   <div class="cu-masonry" data-cu-masonry>
+     <article class="cu-media-card">...</article>
+     <article class="cu-media-card">...</article>
+   </div>
+   Columns fit the container, each at least --cu-masonry-min wide (14rem). Fixed: .cu-masonry-2, -3 or -4.
+   Gap: --cu-masonry-gap (1rem). The HTML order is kept, so reading and Tab order stay natural.
+   comet.js packs the items and packs again when one changes size or is added. Without it, a normal grid.
+   Meant for up to a few hundred items; split longer lists into pages. */
+
+.cu-masonry {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cu-masonry-min, 14rem)), 1fr));
+  gap: var(--cu-masonry-gap, 1rem);
+  align-items: start;
+  width: 100%;
+}
+.cu-masonry > * { min-width: 0; }
+.cu-masonry-2 { grid-template-columns: var(--cu-grid-cols-2); }
+.cu-masonry-3 { grid-template-columns: var(--cu-grid-cols-3); }
+.cu-masonry-4 { grid-template-columns: var(--cu-grid-cols-4); }
+
+/* Set by comet.js: thin rows, and each item goes into the shortest column */
+.cu-masonry.is-packed { grid-auto-rows: 2px; row-gap: 0; }

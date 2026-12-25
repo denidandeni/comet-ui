@@ -27,7 +27,7 @@ const entry = (lines) => {
   return file;
 };
 const foundation = [['variables.css', 'cu.tokens'], ['brands/index.css', 'cu.tokens'], ['base.css', 'cu.base'], ['typography.css', 'cu.components'],
-  ['layout.css', 'cu.utilities'], ['utilities.css', 'cu.utilities']];
+  ['layout.css', 'cu.utilities'], ['page-grid.css', 'cu.utilities'], ['utilities.css', 'cu.utilities']];
 const rest = [['responsive.css', 'cu.utilities'], ['legacy.css', 'cu.utilities']];
 const comps = [['components.css', 'cu.components']];
 
@@ -42,7 +42,7 @@ function emit(name, lines, { min = true, plain = false } = {}) {
     return code.length;
   }
 }
-emit('comet', [...foundation.slice(0, 5), comps[0], ...foundation.slice(5), ...rest], { plain: true });
+emit('comet', [...foundation.slice(0, 6), comps[0], ...foundation.slice(6), ...rest], { plain: true });
 const coreSize = emit('core', foundation);
 emit('components', comps);
 

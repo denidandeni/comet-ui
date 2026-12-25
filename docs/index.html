@@ -81,6 +81,10 @@
                         <i data-lucide="monitor-smartphone"></i>
                         Responsive
                     </a>
+                    <a href="#page-grid" class="docs-nav-item">
+                        <i data-lucide="columns-3"></i>
+                        Page grid <span class="docs-nav-badge">New</span>
+                    </a>
                     <a href="#typography" class="docs-nav-item">
                         <i data-lucide="type"></i>
                         Typography
@@ -149,6 +153,10 @@
                     <a href="#resizable" class="docs-nav-item">Resizable <span class="docs-nav-badge">New</span></a>
                     <a href="#alert-dialog" class="docs-nav-item">Alert dialog <span class="docs-nav-badge">New</span></a>
                     <a href="#chart" class="docs-nav-item">Chart <span class="docs-nav-badge">New</span></a>
+                    <a href="#split-button" class="docs-nav-item">Split button <span class="docs-nav-badge">New</span></a>
+                    <a href="#chip" class="docs-nav-item">Chip <span class="docs-nav-badge">New</span></a>
+                    <a href="#media-card" class="docs-nav-item">Media card <span class="docs-nav-badge">New</span></a>
+                    <a href="#masonry" class="docs-nav-item">Masonry grid <span class="docs-nav-badge">New</span></a>
                     <a href="#bubble" class="docs-nav-item">Bubble <span class="docs-nav-badge">New</span></a>
                     <a href="#message" class="docs-nav-item">Message <span class="docs-nav-badge">New</span></a>
                     <a href="#attachment" class="docs-nav-item">Attachment <span class="docs-nav-badge">New</span></a>
@@ -432,6 +440,67 @@
             </section>
 
             <!-- Responsive Section -->
+            <section id="page-grid" class="docs-section">
+                <div class="docs-section-header">
+                    <h2 class="cu-h2">Page grid</h2>
+                    <p class="cu-paragraph cu-mt-sm">Lines up the blocks of a page on 4, 8 or 12 columns. It follows the width of <code>.cu-page</code>, not the window, so it also fits next to a sidebar.</p>
+                </div>
+                <div class="docs-preview-box cu-flex-col cu-gap-md cu-items-start">
+<div class="cu-chip-group" id="demo-page-size" role="group" aria-label="Container width" data-cu-toggle-group="single">
+<button type="button" class="cu-chip" aria-pressed="false" value="375">Mobile 375px</button>
+<button type="button" class="cu-chip" aria-pressed="true" value="700">Tablet 700px</button>
+<button type="button" class="cu-chip" aria-pressed="false" value="1100">Desktop 1100px</button>
+</div>
+<div class="cu-scroll-area" tabindex="0" role="region" aria-label="Page grid example" style="width:100%;overflow-x:auto">
+<div id="demo-page" style="width:700px;border:1px solid var(--cu-border);border-radius:var(--cu-radius-md);overflow:hidden">
+<div class="cu-page">
+<div class="cu-page-grid cu-page-grid-guides" style="padding-block:1rem">
+<div class="cu-col-tablet-4 cu-col-desktop-6"><div class="cu-card cu-card-sm" style="text-align:center">Half</div></div>
+<div class="cu-col-tablet-4 cu-col-desktop-6"><div class="cu-card cu-card-sm" style="text-align:center">Half</div></div>
+<div class="cu-col-mobile-2 cu-col-tablet-4 cu-col-desktop-3"><div class="cu-card cu-card-sm" style="text-align:center">Card</div></div>
+<div class="cu-col-mobile-2 cu-col-tablet-4 cu-col-desktop-3"><div class="cu-card cu-card-sm" style="text-align:center">Card</div></div>
+<div class="cu-col-mobile-2 cu-col-tablet-4 cu-col-desktop-3"><div class="cu-card cu-card-sm" style="text-align:center">Card</div></div>
+<div class="cu-col-mobile-2 cu-col-tablet-4 cu-col-desktop-3"><div class="cu-card cu-card-sm" style="text-align:center">Card</div></div>
+<div class="cu-col-tablet-6 cu-offset-tablet-1 cu-col-desktop-6 cu-offset-desktop-3"><div class="cu-card cu-card-sm" style="text-align:center">Centred</div></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+document.getElementById('demo-page-size').addEventListener('cu:toggle', function (e) {
+    if (e.detail.pressed) document.getElementById('demo-page').style.width = e.detail.value + 'px';
+});
+</script>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;div class=&quot;cu-page&quot;&gt;
+  &lt;div class=&quot;cu-page-grid&quot;&gt;
+    &lt;div class=&quot;cu-col-tablet-4 cu-col-desktop-6&quot;&gt;Image&lt;/div&gt;
+    &lt;div class=&quot;cu-col-tablet-4 cu-col-desktop-6&quot;&gt;Text&lt;/div&gt;
+
+    &lt;!-- Four cards: 2 per row on mobile and tablet, 4 on desktop --&gt;
+    &lt;div class=&quot;cu-col-mobile-2 cu-col-tablet-4 cu-col-desktop-3&quot;&gt;Card&lt;/div&gt;
+
+    &lt;!-- Centred form --&gt;
+    &lt;div class=&quot;cu-col-tablet-6 cu-offset-tablet-1 cu-col-desktop-6 cu-offset-desktop-3&quot;&gt;Form&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Your own margin, gap or width --&gt;
+&lt;div class=&quot;cu-page-grid&quot; style=&quot;--cu-page-margin: 2rem; --cu-page-gap: 1rem; --cu-page-max: 75rem&quot;&gt;...&lt;/div&gt;
+
+&lt;!-- Show the columns while you build --&gt;
+&lt;div class=&quot;cu-page-grid cu-page-grid-guides&quot;&gt;...&lt;/div&gt;</pre></div>
+                <div class="cu-table-scroll cu-mt-lg"><table class="cu-table"><thead><tr><th></th><th>Mobile</th><th>Tablet</th><th>Desktop</th></tr></thead><tbody>
+<tr><td>Container width</td><td>under 640px</td><td>640 to 1023px</td><td>1024px and up</td></tr>
+<tr><td>Columns</td><td>4</td><td>8</td><td>12</td></tr>
+<tr><td>Side margin</td><td>16px</td><td>32px</td><td>48 to 96px</td></tr>
+<tr><td>Gap</td><td>16px</td><td>24px</td><td>24px</td></tr>
+<tr><td>Width</td><td><code>cu-col-mobile-1</code> to <code>4</code></td><td><code>cu-col-tablet-1</code> to <code>8</code></td><td><code>cu-col-desktop-1</code> to <code>12</code></td></tr>
+<tr><td>Skip columns</td><td><code>cu-offset-mobile-1</code> to <code>2</code></td><td><code>cu-offset-tablet-1</code> to <code>4</code></td><td><code>cu-offset-desktop-1</code> to <code>6</code></td></tr>
+</tbody></table></div>
+                <p class="cu-paragraph cu-mt-md">A size you leave out is full width. For a simple grid inside a card, use <a href="#responsive" data-docs-link="responsive">the responsive utilities</a>.</p>
+            </section>
+
             <section id="responsive" class="docs-section">
                 <div class="docs-section-header">
                     <h2 class="cu-h2">Responsive</h2>
@@ -1919,6 +1988,189 @@ mountChart(document.getElementById(&#x27;revenue&#x27;), { definition, height: 2
 
 /* Series colours: --ts-chart-1 ... --ts-chart-5, fed by --cu-chart-1 ... --cu-chart-5. A sixth is grey.
    Override --cu-chart-N in a brand file to recolour every chart. */</pre></div>
+            </section>
+
+            <section id="split-button" class="docs-section">
+                <div class="docs-section-header">
+                    <h2 class="cu-h2">Split button</h2>
+                    <p class="cu-paragraph cu-mt-sm">One main action, plus an arrow button that opens related ones. The menu works with arrow keys and Esc.</p>
+                </div>
+                <div class="docs-preview-box">
+<div class="cu-flex cu-gap-md" style="align-items:center;flex-wrap:wrap;justify-content:center">
+<div class="cu-split-btn" role="group" aria-label="Publish">
+<button type="button" class="cu-btn cu-btn-primary">Publish</button>
+<button type="button" class="cu-btn cu-btn-primary cu-btn-icon" popovertarget="demo-split-1" aria-label="More publish options"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="cu-menu" id="demo-split-1" popover role="menu" data-cu-placement="bottom-end">
+<button class="cu-dropdown-item" role="menuitem" data-value="schedule">Schedule...</button>
+<button class="cu-dropdown-item" role="menuitem" data-value="draft">Save as draft</button>
+</div>
+<div class="cu-split-btn" role="group" aria-label="Export">
+<button type="button" class="cu-btn cu-btn-outline">Export</button>
+<button type="button" class="cu-btn cu-btn-outline cu-btn-icon" popovertarget="demo-split-2" aria-label="More export options"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="cu-menu" id="demo-split-2" popover role="menu" data-cu-placement="bottom-end">
+<button class="cu-dropdown-item" role="menuitem" data-value="csv">CSV</button>
+<button class="cu-dropdown-item" role="menuitem" data-value="pdf">PDF</button>
+</div>
+<div class="cu-split-btn" role="group" aria-label="Save">
+<button type="button" class="cu-btn cu-btn-secondary cu-btn-sm">Save</button>
+<button type="button" class="cu-btn cu-btn-secondary cu-btn-icon cu-btn-sm" popovertarget="demo-split-3" aria-label="More save options"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="cu-menu" id="demo-split-3" popover role="menu" data-cu-placement="bottom-end">
+<button class="cu-dropdown-item" role="menuitem" data-value="schedule">Schedule...</button>
+<button class="cu-dropdown-item" role="menuitem" data-value="draft">Save as draft</button>
+</div>
+</div>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;div class=&quot;cu-split-btn&quot; role=&quot;group&quot; aria-label=&quot;Publish&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cu-btn cu-btn-primary&quot;&gt;Publish&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cu-btn cu-btn-primary cu-btn-icon&quot; popovertarget=&quot;publish-menu&quot; aria-label=&quot;More publish options&quot;&gt;&lt;svg class=&quot;cu-icon&quot;&gt;...&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cu-menu&quot; id=&quot;publish-menu&quot; popover role=&quot;menu&quot; data-cu-placement=&quot;bottom-end&quot;&gt;
+  &lt;button class=&quot;cu-dropdown-item&quot; role=&quot;menuitem&quot; data-value=&quot;schedule&quot;&gt;Schedule...&lt;/button&gt;
+  &lt;button class=&quot;cu-dropdown-item&quot; role=&quot;menuitem&quot; data-value=&quot;draft&quot;&gt;Save as draft&lt;/button&gt;
+&lt;/div&gt;
+
+menu.addEventListener(&#x27;cu:select&#x27;, e =&gt; console.log(e.detail.value));</pre></div>
+            </section>
+
+            <section id="chip" class="docs-section">
+                <div class="docs-section-header">
+                    <h2 class="cu-h2">Chip</h2>
+                    <p class="cu-paragraph cu-mt-sm">A small pill to filter by, or a chosen value that can be removed. For a status label use Badge.</p>
+                </div>
+                <div class="docs-preview-box">
+<div class="cu-flex-col cu-gap-lg" style="align-items:center">
+<div class="cu-chip-group" id="demo-chips" role="group" aria-label="Category" data-cu-toggle-group="multiple">
+<button type="button" class="cu-chip" aria-pressed="false" value="all">All</button>
+<button type="button" class="cu-chip" aria-pressed="true" value="design">Design</button>
+<button type="button" class="cu-chip" aria-pressed="true" value="code">Code</button>
+<button type="button" class="cu-chip" aria-pressed="false" value="marketing">Marketing</button>
+<button type="button" class="cu-chip" aria-pressed="false" value="archived" disabled>Archived</button>
+</div>
+<div class="cu-chip-group" id="demo-chips-remove" role="group" aria-label="Chosen cities">
+<span class="cu-chip" data-value="jakarta">Jakarta <button type="button" class="cu-chip-remove" data-cu-dismiss aria-label="Remove Jakarta"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+<span class="cu-chip" data-value="bandung">Bandung <button type="button" class="cu-chip-remove" data-cu-dismiss aria-label="Remove Bandung"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+<span class="cu-chip" data-value="surabaya">Surabaya <button type="button" class="cu-chip-remove" data-cu-dismiss aria-label="Remove Surabaya"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+</div>
+</div>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;div class=&quot;cu-chip-group&quot; role=&quot;group&quot; aria-label=&quot;Category&quot; data-cu-toggle-group=&quot;multiple&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cu-chip&quot; aria-pressed=&quot;true&quot; value=&quot;design&quot;&gt;Design&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cu-chip&quot; aria-pressed=&quot;false&quot; value=&quot;code&quot;&gt;Code&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- data-cu-toggle-group=&quot;single&quot; allows one at a time --&gt;
+
+&lt;span class=&quot;cu-chip&quot; data-value=&quot;jakarta&quot;&gt;Jakarta
+  &lt;button type=&quot;button&quot; class=&quot;cu-chip-remove&quot; data-cu-dismiss aria-label=&quot;Remove Jakarta&quot;&gt;&lt;svg class=&quot;cu-icon&quot;&gt;...&lt;/svg&gt;&lt;/button&gt;
+&lt;/span&gt;
+
+group.addEventListener(&#x27;cu:toggle&#x27;, e =&gt; console.log(e.detail.values));
+document.addEventListener(&#x27;cu:dismiss&#x27;, e =&gt; console.log(e.detail &amp;&amp; e.detail.value));</pre></div>
+            </section>
+
+            <section id="media-card" class="docs-section">
+                <div class="docs-section-header">
+                    <h2 class="cu-h2">Media card</h2>
+                    <p class="cu-paragraph cu-mt-sm">An image or video with a title, for galleries and pickers. Open it, or pick it.</p>
+                </div>
+                <div class="docs-preview-box">
+<div style="width:100%;max-width:520px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio16-9"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-1),color-mix(in srgb,var(--cu-chart-1) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><span class="cu-badge cu-badge-secondary cu-media-card-badge">16:9</span></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Hero banner</a><span class="cu-media-card-description">Opens the item</span></div>
+<div class="cu-media-card-actions"><button type="button" class="cu-btn cu-btn-secondary cu-btn-icon cu-btn-sm" aria-label="Download Hero banner"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio16-9"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-4),color-mix(in srgb,var(--cu-chart-4) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><button type="button" class="cu-media-card-link" data-cu-toggle aria-pressed="true">Product photo</button><span class="cu-media-card-description">Click to pick</span></div>
+<div class="cu-media-card-actions"><button type="button" class="cu-btn cu-btn-secondary cu-btn-icon cu-btn-sm" aria-label="Download Product photo"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+</article>
+</div>
+<div class="cu-flex-col cu-mt-md" style="gap:2px">
+<article class="cu-media-card cu-media-card-list">
+<div class="cu-media-card-media"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-2),color-mix(in srgb,var(--cu-chart-2) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Team portrait</a><span class="cu-media-card-description">JPG, 1.2 MB</span></div>
+<div class="cu-media-card-actions"><button type="button" class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm" aria-label="Download Team portrait"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+</article>
+<article class="cu-media-card cu-media-card-list">
+<div class="cu-media-card-media"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-3),color-mix(in srgb,var(--cu-chart-3) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Office tour</a><span class="cu-media-card-description">MP4, 24 MB</span></div>
+<div class="cu-media-card-actions"><button type="button" class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm" aria-label="Download Office tour"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+</article>
+</div></div>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;article class=&quot;cu-media-card&quot;&gt;
+  &lt;div class=&quot;cu-media-card-media cu-ratio16-9&quot;&gt;
+    &lt;img src=&quot;hero.jpg&quot; alt=&quot;&quot;&gt;
+    &lt;span class=&quot;cu-badge cu-badge-secondary cu-media-card-badge&quot;&gt;16:9&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cu-media-card-content&quot;&gt;
+    &lt;a class=&quot;cu-media-card-link&quot; href=&quot;/hero&quot;&gt;Hero banner&lt;/a&gt;
+    &lt;span class=&quot;cu-media-card-description&quot;&gt;Updated today&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cu-media-card-actions&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cu-btn cu-btn-secondary cu-btn-icon cu-btn-sm&quot; aria-label=&quot;Download Hero banner&quot;&gt;&lt;svg class=&quot;cu-icon&quot;&gt;...&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;!-- To pick instead of open, replace the link --&gt;
+&lt;button type=&quot;button&quot; class=&quot;cu-media-card-link&quot; data-cu-toggle aria-pressed=&quot;false&quot;&gt;Product photo&lt;/button&gt;
+
+&lt;!-- Compact row: add .cu-media-card-list --&gt;</pre></div>
+            </section>
+
+            <section id="masonry" class="docs-section">
+                <div class="docs-section-header">
+                    <h2 class="cu-h2">Masonry grid</h2>
+                    <p class="cu-paragraph cu-mt-sm">Packs items of different heights without gaps between rows. The HTML order is kept, so Tab order stays natural.</p>
+                </div>
+                <div class="docs-preview-box">
+<div class="cu-masonry" id="demo-masonry" data-cu-masonry style="--cu-masonry-min:8.5rem;--cu-masonry-gap:0.75rem">
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio16-9"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-1),color-mix(in srgb,var(--cu-chart-1) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Hero banner</a><span class="cu-media-card-description">16:9</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio9-16"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-2),color-mix(in srgb,var(--cu-chart-2) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Story</a><span class="cu-media-card-description">9:16</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio1-1"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-3),color-mix(in srgb,var(--cu-chart-3) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Avatar</a><span class="cu-media-card-description">1:1</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio3-4"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-4),color-mix(in srgb,var(--cu-chart-4) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Poster</a><span class="cu-media-card-description">3:4</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio4-5"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-5),color-mix(in srgb,var(--cu-chart-5) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Feed post</a><span class="cu-media-card-description">4:5</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio16-9"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-1),color-mix(in srgb,var(--cu-chart-1) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Thumbnail</a><span class="cu-media-card-description">16:9</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio4-3"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-3),color-mix(in srgb,var(--cu-chart-3) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Slide</a><span class="cu-media-card-description">4:3</span></div>
+</article>
+<article class="cu-media-card">
+<div class="cu-media-card-media cu-ratio1-1"><div style="display:grid;place-items:center;width:100%;height:100%;min-height:inherit;color:#fff;background:linear-gradient(135deg,var(--cu-chart-2),color-mix(in srgb,var(--cu-chart-2) 55%,#000));"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div></div>
+<div class="cu-media-card-content"><a class="cu-media-card-link" href="#media-card" data-docs-link="media-card">Icon</a><span class="cu-media-card-description">1:1</span></div>
+</article>
+</div>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;div class=&quot;cu-masonry&quot; data-cu-masonry&gt;
+  &lt;article class=&quot;cu-media-card&quot;&gt;...&lt;/article&gt;
+  &lt;article class=&quot;cu-media-card&quot;&gt;...&lt;/article&gt;
+&lt;/div&gt;
+
+&lt;!-- Narrower columns and a smaller gap --&gt;
+&lt;div class=&quot;cu-masonry&quot; data-cu-masonry style=&quot;--cu-masonry-min: 10rem; --cu-masonry-gap: 0.5rem&quot;&gt;...&lt;/div&gt;
+
+&lt;!-- Fixed columns: .cu-masonry-2, .cu-masonry-3 or .cu-masonry-4 --&gt;</pre></div>
             </section>
 
             <section id="bubble" class="docs-section">
