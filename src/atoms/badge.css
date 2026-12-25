@@ -11,9 +11,7 @@
   padding: 2px 8px;
   border-radius: var(--cu-radius-round);
   font-size: var(--cu-text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: var(--cu-font-weight-medium);
   font-family: inherit;
 }
 

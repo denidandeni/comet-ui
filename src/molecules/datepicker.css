@@ -72,7 +72,7 @@
 
 .cu-datepicker-title {
   font-size: var(--cu-text-sm);
-  font-weight: var(--cu-font-weight-semibold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-datepicker-nav {
@@ -105,8 +105,8 @@
 .cu-datepicker-weekday {
   padding: var(--cu-space-xs) 0;
   text-align: center;
-  font-size: var(--cu-text-xs);
-  font-weight: var(--cu-font-weight-medium);
+  font-size: 0.8rem;
+  font-weight: var(--cu-font-weight-regular);
   color: var(--cu-muted-foreground);
 }
 
@@ -131,13 +131,13 @@
 
 .cu-datepicker-day[aria-current="date"] {
   border-color: var(--cu-border-strong);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-datepicker-day[aria-selected="true"] {
   background: var(--cu-primary);
   color: var(--cu-primary-foreground);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-datepicker-day:focus-visible {

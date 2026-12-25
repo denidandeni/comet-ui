@@ -27,7 +27,7 @@
   color: var(--cu-muted-foreground);
   font: inherit;
   font-size: var(--cu-text-sm);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.2s;

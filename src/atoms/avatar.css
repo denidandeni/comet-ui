@@ -10,7 +10,7 @@
   overflow: hidden;
   background: var(--cu-muted);
   color: var(--cu-muted-foreground);
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
   width: 40px;
   height: 40px;

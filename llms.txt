@@ -329,6 +329,23 @@ Stat card
    </div>
 ```
 
+### molecule: typeset
+
+```
+Typeset
+   Styles plain HTML or rendered markdown (article, docs, chat) inside one container.
+   <article class="cu-typeset cu-typeset-docs">
+     <h2>Title</h2><p>Text</p><ul><li>Item</li></ul>
+     <div class="cu-typeset-scroll"><table>...</table></div>   scrolls a wide table sideways
+     <div class="cu-not-typeset">...</div>                     left alone, with everything inside
+   </article>
+   Presets: cu-typeset-docs, cu-typeset-chat, cu-typeset-compact, cu-typeset-reading.
+   Tune with three values: --cu-typeset-size, --cu-typeset-leading, --cu-typeset-flow (space between blocks).
+   Elements with a cu- class keep their own styles, and so does everything inside them.
+   Exceptions: classes that start with cu-text- or cu-font-, e.g. <p class="cu-text-lg">.
+   No max-width is set: the layout owns the line length.
+```
+
 ### organism: dialog-variants
 
 ```

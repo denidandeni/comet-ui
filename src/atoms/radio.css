@@ -7,7 +7,7 @@
   gap: var(--cu-space-sm);
   cursor: pointer;
   font-family: inherit;
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   color: var(--cu-foreground);
   margin-bottom: var(--cu-space-xs);
 }

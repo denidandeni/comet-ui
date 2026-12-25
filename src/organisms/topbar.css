@@ -48,7 +48,7 @@
 
 .cu-topbar-brand-name {
   font-size: var(--cu-text-sm);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-semibold);
   color: var(--cu-foreground);
 }
 
@@ -81,7 +81,7 @@
 
 .cu-topbar-nav-link.is-active {
   color: var(--cu-foreground);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-topbar-actions {
@@ -107,7 +107,7 @@
 
 .cu-topbar-user-name {
   font-size: var(--cu-text-sm);
-  font-weight: var(--cu-font-weight-semibold);
+  font-weight: var(--cu-font-weight-medium);
   color: var(--cu-foreground);
 }
 

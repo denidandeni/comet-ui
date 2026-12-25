@@ -27,9 +27,9 @@ With a bundler: `import 'comet-ui/comet.min.css'; import 'comet-ui/comet.min.js'
 
 | File | What it is | Size (min / gzip) |
 | --- | --- | --- |
-| `comet.min.css` | Everything: tokens, components, utilities | 88 kB / 13 kB |
+| `comet.min.css` | Everything: tokens, components, utilities | 95 kB / 15 kB |
 | `core.min.css` | Foundation only: tokens, reset, typography, layout, utilities. Budget 30 kB | 24 kB / 4 kB |
-| `components.min.css` | Components and templates only | 53 kB / 8 kB |
+| `components.min.css` | Components and templates only | 60 kB / 10 kB |
 | `brands/<name>.css` | One brand each (already inside `comet.min.css`) | 1 kB |
 | `comet.min.js` | Behaviour (table, toast, datepicker, tabs...) | 26 kB |
 | `tailwind.css` | Tailwind v4 preset: `@import "comet-ui/tailwind.css"` | 3 kB |

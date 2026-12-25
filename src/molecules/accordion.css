@@ -23,7 +23,7 @@
   cursor: pointer;
   color: var(--cu-foreground);
   font-family: inherit;
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   text-align: left;
   transition: all 0.2s ease;
 }
@@ -45,7 +45,7 @@
   padding-bottom: var(--cu-space-md);
   color: var(--cu-muted-foreground);
   display: none;
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   line-height: var(--cu-lh-relaxed);
 }
 
