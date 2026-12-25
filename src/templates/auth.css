@@ -34,8 +34,8 @@
 }
 
 .cu-auth-brand { display: flex; justify-content: center; }
-.cu-auth-title { margin: 0; font-size: var(--cu-text-2xl); text-align: center; }
+.cu-auth-title { margin: 0; font-size: var(--cu-text-2xl); text-align: center; font-weight: var(--cu-font-weight-semibold); }
 .cu-auth-subtitle { margin: 0; text-align: center; color: var(--cu-muted-foreground); font-size: var(--cu-text-sm); }
 .cu-auth-form { display: flex; flex-direction: column; gap: var(--cu-space-md); }
 .cu-auth-footer { margin: 0; text-align: center; font-size: var(--cu-text-sm); color: var(--cu-muted-foreground); }
-.cu-auth-footer a { color: var(--cu-foreground); font-weight: var(--cu-font-weight-bold); }
+.cu-auth-footer a { color: var(--cu-foreground); font-weight: var(--cu-font-weight-medium); }

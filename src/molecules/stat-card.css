@@ -8,8 +8,8 @@
 .cu-stat {
   display: flex;
   flex-direction: column;
-  gap: var(--cu-space-sm);
-  padding: var(--cu-space-lg);
+  gap: var(--cu-space-xs);
+  padding: 0.875rem var(--cu-space-md);
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-lg);
   background-color: var(--cu-surface);
@@ -33,16 +33,16 @@
 .cu-stat-icon {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: var(--cu-radius-md);
   background-color: var(--cu-muted);
   color: var(--cu-muted-foreground);
 }
 
 .cu-stat-value {
-  font-size: var(--cu-text-3xl);
-  font-weight: var(--cu-font-weight-bold);
+  font-size: var(--cu-text-2xl);
+  font-weight: var(--cu-font-weight-semibold);
   line-height: var(--cu-lh-tight);
   letter-spacing: var(--cu-tracking-tighter);
   font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
   gap: 0.25rem;
   padding: 0.125rem 0.5rem;
   border-radius: var(--cu-radius-round);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
   background-color: var(--cu-muted);
   color: var(--cu-muted-foreground);
 }

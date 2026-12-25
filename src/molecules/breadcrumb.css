@@ -30,7 +30,7 @@
 
 .cu-breadcrumb-current {
   color: var(--cu-foreground);
-  font-weight: var(--cu-font-weight-medium);
+  font-weight: var(--cu-font-weight-regular);
 }
 
 .cu-breadcrumb-link:focus-visible {

@@ -17,7 +17,7 @@
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-md);
   font-family: inherit;
-  font-size: var(--cu-text-base, 14px);
+  font-size: var(--cu-text-sm);
   color: var(--cu-foreground);
   cursor: pointer;
   flex-wrap: wrap;
@@ -32,8 +32,9 @@
   background-color: var(--cu-muted);
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-sm);
-  font-size: var(--cu-text-sm, 13px);
+  font-size: var(--cu-text-xs);
   color: var(--cu-foreground);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-combobox-tag .material-symbols-outlined {
@@ -73,7 +74,7 @@
   border: none;
   outline: none;
   width: 100%;
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   color: var(--cu-foreground);
 }
 
@@ -85,7 +86,7 @@
 
 .cu-combobox-group {
   padding: var(--cu-space-xs) var(--cu-space-md);
-  font-size: var(--cu-text-sm);
+  font-size: var(--cu-text-xs);
   font-weight: var(--cu-font-weight-medium);
   color: var(--cu-subtle-foreground);
 }
@@ -96,7 +97,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: var(--cu-text-base);
+  font-size: var(--cu-text-sm);
   color: var(--cu-foreground);
 }
 

@@ -109,7 +109,7 @@
 
 .cu-toast-title {
   margin: 0;
-  font-weight: var(--cu-font-weight-semibold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-toast-description {
@@ -129,7 +129,7 @@
   box-shadow: var(--cu-shd-btn);
   font-family: inherit;
   font-size: var(--cu-text-xs);
-  font-weight: var(--cu-font-weight-bold);
+  font-weight: var(--cu-font-weight-medium);
   cursor: pointer;
 }
 

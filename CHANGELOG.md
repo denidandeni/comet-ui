@@ -2,6 +2,17 @@
 
 Versions follow semantic versioning. A deprecated name stays as an alias for at least one minor release before it is removed, and every release gets an entry here.
 
+## Unreleased
+
+### Added
+- **Docs:** optional example `docs/examples/tanstack-table.html` showing `@tanstack/table-core` (sorting, global filter, pagination) rendered with Comet table markup. The package stays out of the core, which keeps no dependencies.
+- **Typeset:** `cu-typeset` styles plain HTML and rendered markdown inside one container, modelled on shadcn/typeset. Three values tune it (`--cu-typeset-size`, `--cu-typeset-leading`, `--cu-typeset-flow`), with presets `-docs`, `-chat`, `-compact`, `-reading`, plus `cu-typeset-scroll` for wide tables and `cu-not-typeset` to opt out.
+
+### Changed
+- **Button:** text is 14px, medium weight, 20px line height in every size (was 16px bold; 12px small, 18px large). Small buttons have 12px side padding.
+- **Headings and text:** sizes now match shadcn. `cu-h1` 28px (was 32px), `cu-h2` 20px (was 24px), `cu-h3` 18px, all weight 600 with normal letter spacing (were 800 and 700). `cu-paragraph` line height is 1.75.
+- **Component text:** sizes and weights now match shadcn: 14px for controls, menus, accordions, table headers and hints; weight 500 for labels, tabs, badges and titles inside components, 600 for drawer titles and stat values. Badges and sidebar group labels are no longer uppercase. Input, select and textarea text is 16px below 48rem, which stops iOS zooming in on focus.
+
 ## 1.2.0
 
 ### Added

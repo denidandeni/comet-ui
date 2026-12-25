@@ -130,6 +130,7 @@
                     <a href="examples/dashboard.html" class="docs-nav-item">App shell: KAI dashboard</a>
                     <a href="examples/auth.html" class="docs-nav-item">Auth</a>
                     <a href="examples/settings.html" class="docs-nav-item">Settings</a>
+                    <a href="examples/tanstack-table.html" class="docs-nav-item">Data table with TanStack Table (optional)</a>
                 </div>
             </nav>
         </aside>
@@ -413,32 +414,32 @@
 
                 <div class="docs-preview-box cu-flex-col cu-gap-lg cu-items-start" style="padding: 40px;">
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">H1 Hero</div>
+                        <div class="component-label cu-mb-sm">H1 · 28px / 600</div>
                         <h1 class="cu-h1">The quick brown fox</h1>
                     </div>
                     <div class="cu-divider"></div>
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">H2 Section</div>
+                        <div class="component-label cu-mb-sm">H2 · 20px / 600</div>
                         <h2 class="cu-h2">The quick brown fox</h2>
                     </div>
                     <div class="cu-divider"></div>
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">H3 Title</div>
+                        <div class="component-label cu-mb-sm">H3 · 18px / 600</div>
                         <h3 class="cu-h3">The quick brown fox</h3>
                     </div>
                     <div class="cu-divider"></div>
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">Paragraph (Relaxed)</div>
+                        <div class="component-label cu-mb-sm">Paragraph · 16px / 1.75</div>
                         <p class="cu-paragraph">Comet UI provides a robust set of design tokens and components to help you build beautiful, high-performance applications with ease.</p>
                     </div>
                     <div class="cu-divider"></div>
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">Body (Base)</div>
+                        <div class="component-label cu-mb-sm">Body · 16px / 1.5</div>
                         <p class="cu-body">Standard body text used for UI elements and denser information blocks.</p>
                     </div>
                     <div class="cu-divider"></div>
                     <div style="width: 100%;">
-                        <div class="component-label cu-mb-sm">Small / Metadata</div>
+                        <div class="component-label cu-mb-sm">Small · 14px</div>
                         <p class="cu-small">Auxiliary text for timestamps, captions, and secondary details.</p>
                     </div>
                 </div>
@@ -507,6 +508,67 @@
                     <span class="docs-code-tag">&lt;span</span> <span class="docs-code-attr">class</span>=<span class="docs-code-string">"cu-text-2xl cu-font-bold"</span><span class="docs-code-tag">&gt;</span>Title<span class="docs-code-tag">&lt;/span&gt;</span><br>
                     <span class="docs-code-tag">&lt;p</span> <span class="docs-code-attr">class</span>=<span class="docs-code-string">"cu-text-base cu-font-normal"</span><span class="docs-code-tag">&gt;</span>Content...<span class="docs-code-tag">&lt;/p&gt;</span>
                 </div>
+
+                <div class="docs-section-header" style="margin-top: var(--cu-space-xl);">
+                    <h3 class="cu-h3">Typeset</h3>
+                    <p class="cu-paragraph cu-mt-sm">One container that styles plain HTML and rendered markdown. Size, leading and flow set the whole rhythm; pick a preset or set your own.</p>
+                </div>
+
+                <div class="docs-preview-box cu-flex-col cu-gap-lg cu-items-start" style="padding: 40px;">
+                    <label class="cu-flex cu-items-center cu-gap-sm" style="align-self:flex-start"><span class="component-label" style="align-self:center">Preset</span>
+                        <select class="cu-select" id="typeset-preset" style="width:auto">
+                            <option value="cu-typeset-docs">Docs</option>
+                            <option value="cu-typeset-chat">Chat</option>
+                            <option value="cu-typeset-compact">Compact</option>
+                            <option value="cu-typeset-reading">Reading</option>
+                        </select>
+                    </label>
+                    <article class="cu-typeset cu-typeset-docs" id="typeset-demo" style="align-self: flex-start; width: 100%; max-width: 65ch;">
+                        <h1>Shipping a calmer reading style</h1>
+                        <p>Everything here is plain HTML. There are <strong>no classes on the elements</strong>, only on the container, and <a href="#typography">links</a> or <code>inline code</code> follow the active theme.</p>
+                        <h2>What changes</h2>
+                        <p>Headings, lists and tables take their size and spacing from three values:</p>
+                        <ul>
+                            <li>Size sets the base text.</li>
+                            <li>Leading sets the space between lines.
+                                <ul><li>Nested lists stay tighter.</li></ul>
+                            </li>
+                            <li>Flow sets the space between blocks.</li>
+                        </ul>
+                        <blockquote><p>Set the rhythm once and the document follows.</p></blockquote>
+                        <h3>Presets</h3>
+                        <div class="cu-typeset-scroll">
+                            <table>
+                                <thead><tr><th>Preset</th><th>Size</th><th>Leading</th><th>Flow</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Docs</td><td>15px</td><td>1.75</td><td>1.5em</td></tr>
+                                    <tr><td>Chat</td><td>Inherits</td><td>1.6</td><td>1em</td></tr>
+                                    <tr><td>Compact</td><td>14px</td><td>1.6</td><td>1em</td></tr>
+                                    <tr><td>Reading</td><td>18px</td><td>1.9</td><td>2em</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <pre><code>.my-typeset { --cu-typeset-flow: 1.75em; }</code></pre>
+                        <p>Components keep their own look inside the text:</p>
+                        <button type="button" class="cu-btn cu-btn-primary">Read more</button>
+                    </article>
+                </div>
+                <div class="docs-code-box"><pre style="margin:0;font:inherit;white-space:pre">&lt;article class=&quot;cu-typeset cu-typeset-docs&quot;&gt;
+  &lt;h1&gt;Release notes&lt;/h1&gt;
+  &lt;p&gt;Plain &lt;strong&gt;HTML&lt;/strong&gt; or rendered markdown. No classes inside.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Lists, tables, quotes and code are styled&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class=&quot;cu-typeset-scroll&quot;&gt;&lt;table&gt;...&lt;/table&gt;&lt;/div&gt;
+  &lt;div class=&quot;cu-not-typeset&quot;&gt;Left alone&lt;/div&gt;
+&lt;/article&gt;
+
+/* Your own preset */
+.my-typeset {
+  --cu-typeset-size: 1rem;     /* base text size */
+  --cu-typeset-leading: 1.75;  /* line height */
+  --cu-typeset-flow: 1.25em;   /* space between blocks */
+}</pre></div>
             </section>
 
             <!-- Aspect Ratio Section -->
@@ -1917,6 +1979,9 @@ searchInput.addEventListener(<span class="docs-code-string">'input'</span>, (e) 
     });
 </script>
 <script>
+    document.getElementById('typeset-preset').addEventListener('change', function (e) {
+        document.getElementById('typeset-demo').className = 'cu-typeset ' + e.target.value;
+    });
     document.getElementById('demo-indeterminate').indeterminate = true;
     document.querySelectorAll('[data-demo-toast]').forEach(function (b) {
         b.addEventListener('click', function () {

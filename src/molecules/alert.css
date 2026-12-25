@@ -36,7 +36,7 @@
 
 .cu-alert-title {
   margin: 0;
-  font-weight: var(--cu-font-weight-semibold);
+  font-weight: var(--cu-font-weight-medium);
 }
 
 .cu-alert-description {

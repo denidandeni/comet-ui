@@ -20,6 +20,9 @@
   padding: 0 var(--cu-space-md);
 }
 
+.cu-input-prefix { left: 0; }
+.cu-input.cu-has-prefix { padding-left: 2.75rem; }
+
 .cu-input-suffix { right: 0; }
 .cu-input.cu-has-suffix { padding-right: 40px; }
 

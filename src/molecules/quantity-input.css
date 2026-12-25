@@ -57,8 +57,8 @@
   background: transparent;
   color: var(--cu-foreground);
   font-family: inherit;
-  font-size: var(--cu-text-base);
-  font-weight: var(--cu-font-weight-semibold);
+  font-size: var(--cu-text-sm);
+  font-weight: var(--cu-font-weight-medium);
   text-align: center;
   -moz-appearance: textfield;
   appearance: textfield;

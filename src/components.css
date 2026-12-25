@@ -1,6 +1,9 @@
 /* Comet UI components, in atomic order: atoms, molecules, organisms.
    Each file is one component; edit those, not this list. */
 
+/* Typeset styles bare elements, so it comes first: any component class then wins. */
+@import url('./molecules/typeset.css');
+
 @import url('./atoms/button.css');
 @import url('./atoms/input.css');
 @import url('./atoms/badge.css');

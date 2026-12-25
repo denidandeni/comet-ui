@@ -11,7 +11,7 @@
 .cu-otp-input {
   width: 48px;
   height: 56px;
-  font-size: var(--cu-text-2xl);
+  font-size: var(--cu-text-sm);
   text-align: center;
   border: 1px solid var(--cu-border);
   border-radius: var(--cu-radius-md);

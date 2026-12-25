@@ -29,7 +29,7 @@
   overflow: hidden;
 }
 .cu-settings-header { padding: var(--cu-space-lg) var(--cu-space-lg) 0; }
-.cu-settings-header h2 { margin: 0; font-size: var(--cu-text-lg); }
+.cu-settings-header h2 { margin: 0; font-size: var(--cu-text-lg); font-weight: var(--cu-font-weight-semibold); }
 .cu-settings-header p { margin: var(--cu-space-xs) 0 0; font-size: var(--cu-text-sm); color: var(--cu-muted-foreground); }
 .cu-settings-fields { display: flex; flex-direction: column; gap: var(--cu-space-md); padding: var(--cu-space-lg); }
 .cu-settings-footer {

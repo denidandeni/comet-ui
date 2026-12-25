@@ -8,28 +8,28 @@
 
 .cu-h1 {
   font-family: var(--cu-font-family-heading); 
-  font-size: var(--cu-text-3xl); 
-  font-weight: 800; 
-  line-height: var(--cu-lh-tight); 
-  letter-spacing: var(--cu-tracking-tighter);
+  font-size: 1.75rem; 
+  font-weight: var(--cu-font-weight-semibold); 
+  line-height: 1.3; 
+  letter-spacing: var(--cu-tracking-normal);
   color: var(--cu-foreground); 
 }
 
 .cu-h2 { 
   font-family: var(--cu-font-family-heading); 
-  font-size: var(--cu-text-2xl); 
-  font-weight: 700; 
-  line-height: var(--cu-lh-tight); 
-  letter-spacing: var(--cu-tracking-tight);
+  font-size: var(--cu-text-xl); 
+  font-weight: var(--cu-font-weight-semibold); 
+  line-height: 1.4; 
+  letter-spacing: var(--cu-tracking-normal);
   color: var(--cu-foreground); 
 }
 
 .cu-h3 { 
   font-family: var(--cu-font-family-heading); 
   font-size: var(--cu-text-lg); 
-  font-weight: 700; 
-  line-height: var(--cu-lh-tight); 
-  letter-spacing: var(--cu-tracking-tight);
+  font-weight: var(--cu-font-weight-semibold); 
+  line-height: 1.45; 
+  letter-spacing: var(--cu-tracking-normal);
   color: var(--cu-foreground); 
 }
 
@@ -37,8 +37,8 @@
   font-family: var(--cu-font-family-default);
   font-size: var(--cu-text-base);
   font-weight: var(--cu-font-weight-regular);
-  line-height: var(--cu-lh-relaxed);
-  letter-spacing: var(--cu-tracking-wide);
+  line-height: 1.75;
+  letter-spacing: var(--cu-tracking-normal);
   color: var(--cu-muted-foreground);
 }
 
@@ -56,7 +56,7 @@
   font-size: var(--cu-text-sm); 
   font-weight: var(--cu-font-weight-regular); 
   line-height: var(--cu-lh-base); 
-  letter-spacing: var(--cu-tracking-wide);
+  letter-spacing: var(--cu-tracking-normal);
   color: var(--cu-subtle-foreground); 
   margin: 0; 
 }

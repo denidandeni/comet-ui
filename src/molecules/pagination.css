@@ -17,9 +17,10 @@
   background: transparent;
   font-family: inherit;
   text-decoration: none;
+  font-weight: var(--cu-font-weight-medium);
 }
 .cu-pagination-item:hover { background: var(--cu-muted); color: var(--cu-foreground); }
-.cu-pagination-item-active { background: var(--cu-primary); color: var(--cu-primary-foreground); font-weight: 700; }
+.cu-pagination-item-active { background: var(--cu-primary); color: var(--cu-primary-foreground); }
 
 .cu-pagination-item:focus-visible {
   outline: 2px solid var(--cu-ring);
