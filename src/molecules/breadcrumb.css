@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--cu-space-xs);
+  gap: 0.375rem;
   font-size: var(--cu-text-sm);
   color: var(--cu-muted-foreground);
   font-family: inherit;
@@ -23,7 +23,6 @@
 
 .cu-breadcrumb-separator {
   color: var(--cu-subtle-foreground);
-  margin: 0 var(--cu-space-xs);
   display: flex;
   align-items: center;
 }

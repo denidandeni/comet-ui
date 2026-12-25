@@ -79,6 +79,13 @@
         "$value": "#022c22"
       }
     },
+    "chart": {
+      "1": { "light": { "$value": "#0369a1" }, "dark": { "$value": "#0284c7" } },
+      "2": { "light": { "$value": "#d97706" }, "dark": { "$value": "#d97706" } },
+      "3": { "light": { "$value": "#0d9488" }, "dark": { "$value": "#0d9488" } },
+      "4": { "light": { "$value": "#7c3aed" }, "dark": { "$value": "#8b5cf6" } },
+      "5": { "light": { "$value": "#db2777" }, "dark": { "$value": "#db2777" } }
+    },
     "amber": {
       "50": {
         "$value": "#fffbeb"
@@ -148,7 +155,7 @@
       "$scope": "brand"
     },
     "lg": {
-      "$value": "calc(var(--cu-radius) * 1.6)",
+      "$value": "calc(var(--cu-radius) * 1.4)",
       "$scope": "brand"
     }
   },
@@ -269,15 +276,15 @@
   },
   "h": {
     "btn": {
-      "$value": "2.5rem"
+      "$value": "2rem"
     },
     "header": {
-      "$value": "4.5rem"
+      "$value": "3.5rem"
     }
   },
   "w": {
     "sidebar": {
-      "$value": "17.5rem"
+      "$value": "16rem"
     }
   },
   "grid": {

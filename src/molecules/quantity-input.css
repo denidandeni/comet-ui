@@ -27,11 +27,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
+  width: 2rem;
   border: 0;
   background: transparent;
   color: var(--cu-foreground);
-  font-size: var(--cu-text-lg);
+  font-size: var(--cu-text-base);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -52,7 +52,7 @@
 }
 
 .cu-quantity-input {
-  width: 3.5rem;
+  width: 3rem;
   border: 0;
   background: transparent;
   color: var(--cu-foreground);
@@ -74,6 +74,6 @@
   outline: none;
 }
 
-.cu-quantity-sm { height: 2rem; }
-.cu-quantity-sm .cu-quantity-btn { width: 2rem; }
-.cu-quantity-sm .cu-quantity-input { width: 2.75rem; font-size: var(--cu-text-sm); }
+.cu-quantity-sm { height: 1.75rem; }
+.cu-quantity-sm .cu-quantity-btn { width: 1.75rem; }
+.cu-quantity-sm .cu-quantity-input { width: 2.5rem; font-size: var(--cu-text-sm); }

@@ -9,7 +9,9 @@
        <main class="cu-app-shell-content">...</main>
      </div>
    </div>
-   Below 48rem the sidebar slides in; comet.js toggles .is-open on the shell. */
+   Below 48rem the sidebar slides in; comet.js toggles .is-open on the shell.
+   .cu-app-shell-inset puts the main area on a raised panel beside the sidebar.
+   A button with data-cu-shell-collapse shrinks the sidebar to icons (.is-collapsed). */
 
 .cu-app-shell {
   display: grid;
@@ -22,13 +24,13 @@
 
 .cu-app-shell > .cu-sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   z-index: var(--cu-z-fixed);
   transform: translateX(-100%);
   transition: transform 0.25s ease;
-  box-shadow: var(--cu-shd-pop);
 }
-.cu-app-shell.is-open > .cu-sidebar { transform: none; }
+.cu-app-shell.is-open > .cu-sidebar { transform: none; box-shadow: var(--cu-shd-pop); }
 
 .cu-app-shell-main { display: flex; flex-direction: column; min-width: 0; }
 
@@ -58,7 +60,7 @@
 
 .cu-app-shell-content {
   flex: 1;
-  padding: var(--cu-space-lg) var(--cu-space-md);
+  padding: var(--cu-space-md);
   width: 100%;
   max-width: var(--cu-grid-max);
   margin: 0 auto;
@@ -68,9 +70,45 @@
   .cu-app-shell { grid-template-columns: var(--cu-w-sidebar) 1fr; }
   .cu-app-shell > .cu-sidebar { position: sticky; top: 0; height: 100vh; transform: none; box-shadow: none; z-index: auto; }
   .cu-app-shell-toggle { display: none; }
-  .cu-app-shell-content { padding: var(--cu-space-xl); }
+  .cu-app-shell-content { padding: var(--cu-space-lg); }
+}
+
+/* Inset: the page is the quiet layer, the content is the panel */
+.cu-app-shell-inset,
+.cu-app-shell-inset > .cu-sidebar { background: var(--cu-muted); }
+.cu-app-shell-inset > .cu-sidebar .cu-sidebar-header,
+.cu-app-shell-inset > .cu-sidebar .cu-sidebar-footer { border-color: transparent; }
+.cu-app-shell-inset > .cu-sidebar .cu-avatar { background: var(--cu-surface); box-shadow: inset 0 0 0 1px var(--cu-border); }
+.cu-app-shell-inset > .cu-app-shell-main { background: var(--cu-background); }
+.cu-app-shell-inset .cu-app-shell-header { background: var(--cu-background); }
+.cu-app-shell-inset .cu-sidebar-link:hover { background: color-mix(in srgb, var(--cu-foreground) 6%, transparent); }
+.cu-app-shell-inset .cu-sidebar-link[aria-current="page"] { background: var(--cu-surface); box-shadow: var(--cu-shd-xs); }
+
+@media (min-width: 48rem) {
+  .cu-app-shell-inset > .cu-sidebar { border-inline-end: 0; }
+  .cu-app-shell-inset > .cu-app-shell-main {
+    margin: var(--cu-space-sm) var(--cu-space-sm) var(--cu-space-sm) 0;
+    border: 1px solid var(--cu-border);
+    border-radius: var(--cu-radius-lg);
+  }
+  .cu-app-shell-inset .cu-app-shell-header { top: 0; border-radius: var(--cu-radius-lg) var(--cu-radius-lg) 0 0; }
+
+  /* Collapsed: 2rem icon targets plus the nav padding */
+  .cu-app-shell.is-collapsed { grid-template-columns: 3rem 1fr; }
+  .is-collapsed > .cu-sidebar { width: 3rem; overflow: hidden; }
+  .is-collapsed > .cu-sidebar .cu-sidebar-header,
+  .is-collapsed > .cu-sidebar .cu-sidebar-footer { padding-inline: var(--cu-space-sm); }
+  .is-collapsed > .cu-sidebar .cu-sidebar-group,
+  .is-collapsed > .cu-sidebar .cu-sidebar-badge { display: none; }
+  /* Hidden from view, still read out as the link name */
+  .is-collapsed > .cu-sidebar .cu-sidebar-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cu-app-shell > .cu-sidebar { transition: none; }
+}
+
+/* Right-to-left: the sidebar comes in from the right */
+@media (max-width: 47.99rem) {
+  .cu-app-shell:not(.is-open) > .cu-sidebar:dir(rtl) { transform: translateX(100%); }
 }

@@ -5,15 +5,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
   padding: 0 var(--cu-space-xs);
   border: 1px solid var(--cu-border);
-  border-bottom-width: 2px;
   border-radius: var(--cu-radius-sm);
   background: var(--cu-muted);
   color: var(--cu-muted-foreground);
-  font-family: var(--cu-font-family-mono);
+  font-family: inherit;
   font-size: var(--cu-text-xs);
   line-height: 1;
   font-weight: var(--cu-font-weight-medium);

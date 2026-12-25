@@ -4,14 +4,39 @@ Versions follow semantic versioning. A deprecated name stays as an alias for at 
 
 ## Unreleased
 
+Sizes now follow shadcn/ui. The rules and every old and new size are in `docs/component-audit.md`.
+
 ### Added
+- **Components:** Popover, Hover card, Context menu, Command palette, Alert dialog, Slider, Toggle and Toggle group, Item, Collapsible, Scroll area, Stepper, Chart (columns, donut, legend), Code block, Calendar (inline datepicker), Menubar, Navigation menu, Carousel, Resizable panels.
+- **Chat components:** Bubble, Message, Attachment, Marker, Trace, Message scroller (`CometUI.scroller()`) and Questionnaire.
+- **TanStack Charts:** `.cu-chart` themes `@tanstack/charts`, an optional peer dependency that is never bundled.
+- **Right-to-left:** set `dir="rtl"` on any element. Arrow keys in tabs, carousel, menubar and resizable follow it.
+- **Utilities:** `.cu-shimmer`, `.cu-scroll-fade`, `.cu-scroll-fade-x`.
+- **Button:** `cu-btn-xs`, `cu-btn-icon`, `cu-btn-link`.
+- **Card:** `cu-card-header`, `-title`, `-description`, `-action`, `-footer`, `cu-card-sm`, `cu-card-brand`.
+- **Others:** avatar sizes and `cu-avatar-group`, `cu-badge-warning`, `cu-badge-danger`, `cu-dropdown-label`, `cu-dropdown-shortcut`, `cu-dialog-title`, `cu-dialog-description`, `cu-dialog-lg`, `cu-tooltip-end`.
+- **App shell:** `cu-app-shell-inset` puts the content on a raised panel, and `data-cu-shell-collapse` shrinks the sidebar to icons.
+- **Tokens:** `--cu-chart-1` to `--cu-chart-5`, checked for contrast and colour blindness in light and dark.
+- **comet.js:** popover placement, menu keyboard navigation, `data-cu-copy`, `data-cu-hotkey`, and the events `cu:toggle`, `cu:select`, `cu:command`, `cu:slide`, `cu:resize`, `cu:copy`, `cu:question`, `cu:questionnaire`.
+- **Docs site:** `npm run deploy:docs` publishes it to Cloudflare (`wrangler.jsonc`).
+- **Docs:** Sizing page, a shadcn/ui coverage page, a section for each new component and a Sertifika dashboard example.
 - **Docs:** optional example `docs/examples/tanstack-table.html` showing `@tanstack/table-core` (sorting, global filter, pagination) rendered with Comet table markup. The package stays out of the core, which keeps no dependencies.
 - **Typeset:** `cu-typeset` styles plain HTML and rendered markdown inside one container, modelled on shadcn/typeset. Three values tune it (`--cu-typeset-size`, `--cu-typeset-leading`, `--cu-typeset-flow`), with presets `-docs`, `-chat`, `-compact`, `-reading`, plus `cu-typeset-scroll` for wide tables and `cu-not-typeset` to opt out.
 
 ### Changed
-- **Button:** text is 14px, medium weight, 20px line height in every size (was 16px bold; 12px small, 18px large). Small buttons have 12px side padding.
+- **Sizes, visible in every project:** `--cu-h-btn` is 32px (was 40px), `--cu-h-header` 56px (was 72px), `--cu-w-sidebar` 256px (was 280px). Padding is smaller in cards, dialogs, drawers, menus, tables, alerts and fields. To keep the old control height, set `--cu-h-btn: 2.5rem`.
+- **Large radius** is 1.4 times the brand radius (was 1.6).
+- **Buttons** no longer lift on hover. They move down 1px while pressed.
+- **Tooltip** also opens on keyboard focus.
+- **Button:** text is 14px, medium weight, 20px line height in every size (was 16px bold; 12px small, 18px large).
 - **Headings and text:** sizes now match shadcn. `cu-h1` 28px (was 32px), `cu-h2` 20px (was 24px), `cu-h3` 18px, all weight 600 with normal letter spacing (were 800 and 700). `cu-paragraph` line height is 1.75.
 - **Component text:** sizes and weights now match shadcn: 14px for controls, menus, accordions, table headers and hints; weight 500 for labels, tabs, badges and titles inside components, 600 for drawer titles and stat values. Badges and sidebar group labels are no longer uppercase. Input, select and textarea text is 16px below 48rem, which stops iOS zooming in on focus.
+
+- **CSS directions:** `margin-left`, `padding-right` and the like are now logical properties in every component. Nothing changes in left-to-right pages.
+
+### Fixed
+- **Password toggle** also swaps a Lucide eye icon, and sets `aria-pressed` and its label.
+- **Docs icons:** the pages used Lucide icon names but never loaded Lucide, so no icon was drawn.
 
 ## 1.2.0
 

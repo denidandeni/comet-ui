@@ -28,8 +28,8 @@
 }
 
 .cu-topbar-brand-icon {
-  width: 36px;
-  height: 36px;
+  width: 2rem;
+  height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,14 +55,12 @@
 .cu-topbar-brand-desc {
   font-size: var(--cu-text-xs);
   color: var(--cu-subtle-foreground);
-  text-transform: uppercase;
-  letter-spacing: var(--cu-tracking-wide);
 }
 
 .cu-topbar-nav {
   display: flex;
   align-items: center;
-  gap: var(--cu-space-lg);
+  gap: var(--cu-space-xs);
 }
 
 .cu-topbar-nav-link {
@@ -70,7 +68,8 @@
   font-weight: var(--cu-font-weight-medium);
   color: var(--cu-muted-foreground);
   text-decoration: none;
-  padding: var(--cu-space-xs) var(--cu-space-sm);
+  padding: 0.375rem 0.625rem;
+  line-height: 1.25rem;
   border-radius: var(--cu-radius-sm);
   transition: color 0.2s ease;
 }
@@ -87,7 +86,7 @@
 .cu-topbar-actions {
   display: flex;
   align-items: center;
-  gap: var(--cu-space-md);
+  gap: var(--cu-space-sm);
   flex-shrink: 0;
 }
 
@@ -114,16 +113,14 @@
 .cu-topbar-user-role {
   font-size: var(--cu-text-xs);
   color: var(--cu-subtle-foreground);
-  text-transform: uppercase;
-  letter-spacing: var(--cu-tracking-wide);
 }
 
 .cu-topbar-avatar {
-  width: 36px;
-  height: 36px;
+  width: 2rem;
+  height: 2rem;
   border-radius: var(--cu-radius-round);
   background-color: var(--cu-muted);
-  border: 2px solid var(--cu-border);
+  border: 1px solid var(--cu-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -151,8 +148,8 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--cu-h-btn);
+  height: var(--cu-h-btn);
   border: 0;
   border-radius: var(--cu-radius-md);
   background: transparent;
@@ -190,8 +187,8 @@
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     flex-direction: column;
     align-items: stretch;
     gap: var(--cu-space-xs);

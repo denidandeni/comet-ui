@@ -16,13 +16,14 @@
 .cu-dialog {
   background: var(--cu-surface);
   width: 100%;
-  max-width: 448px;
+  max-width: 24rem;
   border-radius: var(--cu-radius-lg);
   box-shadow: var(--cu-shd-pop);
-  padding: var(--cu-space-xl);
+  padding: var(--cu-space-md);
   display: flex;
   flex-direction: column;
-  gap: var(--cu-space-xl);
+  gap: var(--cu-space-md);
+  font-size: var(--cu-text-sm);
   max-height: calc(100vh - 64px);
   overflow-y: auto;
   position: relative;
@@ -31,7 +32,12 @@
 
 .cu-dialog-header { display: flex; flex-direction: column; gap: var(--cu-space-sm); }
 .cu-dialog-content { display: flex; flex-direction: column; gap: var(--cu-space-md); }
-.cu-dialog-footer { display: flex; justify-content: flex-end; align-items: center; gap: var(--cu-space-md); }
+.cu-dialog-footer { display: flex; justify-content: flex-end; align-items: center; gap: var(--cu-space-sm); }
+.cu-dialog-title { margin: 0; font-size: var(--cu-text-base); font-weight: var(--cu-font-weight-medium); line-height: 1.375; color: var(--cu-foreground); }
+.cu-dialog-description { margin: 0; font-size: var(--cu-text-sm); line-height: 1.25rem; color: var(--cu-muted-foreground); }
+
+/* Wider, for forms and long text */
+.cu-dialog-lg { max-width: 32rem; }
 
 /* Native <dialog class="cu-dialog">: open with dialog.showModal(), close with dialog.close().
    The browser provides the backdrop, focus trapping, Esc to close and inert page behind it.

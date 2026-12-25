@@ -11,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--cu-space-sm);
-  padding: var(--cu-space-xxl) var(--cu-space-lg);
+  padding: var(--cu-space-lg);
   text-align: center;
   font-family: inherit;
 }
@@ -24,17 +24,17 @@
 .cu-empty-state-icon {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2rem;
+  height: 2rem;
   margin-bottom: var(--cu-space-xs);
-  border-radius: var(--cu-radius-round);
+  border-radius: var(--cu-radius-md);
   background-color: var(--cu-muted);
   color: var(--cu-muted-foreground);
 }
 
 .cu-empty-state-title {
   margin: 0;
-  font-size: var(--cu-text-lg);
+  font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
   color: var(--cu-foreground);
 }
@@ -51,5 +51,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--cu-space-sm);
-  margin-top: var(--cu-space-md);
+  margin-top: var(--cu-space-sm);
 }
+
+.cu-empty-state-icon .cu-icon { width: 1rem; height: 1rem; }

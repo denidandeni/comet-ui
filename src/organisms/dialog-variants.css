@@ -11,7 +11,7 @@
 .cu-dialog.cu-dialog-scrollable > .cu-dialog-header,
 .cu-dialog.cu-dialog-scrollable > .cu-dialog-content,
 .cu-dialog.cu-dialog-scrollable > .cu-dialog-footer {
-  padding: var(--cu-space-xl);
+  padding: var(--cu-space-md);
 }
 
 .cu-dialog-sticky-header {
@@ -20,7 +20,7 @@
   background: var(--cu-surface);
   z-index: var(--cu-z-sticky);
   border-bottom: 1px solid var(--cu-border);
-  padding: var(--cu-space-lg) var(--cu-space-xl);
+  padding: var(--cu-space-md);
 }
 
 .cu-dialog-sticky-footer {
@@ -29,8 +29,31 @@
   background: var(--cu-surface);
   z-index: var(--cu-z-sticky);
   border-top: 1px solid var(--cu-border);
-  padding: var(--cu-space-lg) var(--cu-space-xl);
+  padding: var(--cu-space-md);
   display: flex;
   justify-content: flex-end;
   gap: var(--cu-space-sm);
+}
+
+/* Alert dialog: a question that must be answered, so a click outside does not close it.
+   <dialog class="cu-dialog cu-dialog-alert" role="alertdialog" data-cu-static aria-labelledby="t" aria-describedby="d">
+     <div class="cu-dialog-media"><svg class="cu-icon">...</svg></div>
+     <div class="cu-dialog-header">...title, description...</div>
+     <div class="cu-dialog-footer">...Cancel, Delete...</div>
+   </dialog> */
+.cu-dialog-alert > .cu-dialog-footer {
+  margin: 0 calc(var(--cu-space-md) * -1) calc(var(--cu-space-md) * -1);
+  padding: var(--cu-space-md);
+  border-top: 1px solid var(--cu-border);
+  background: color-mix(in srgb, var(--cu-muted) 50%, transparent);
+}
+
+.cu-dialog-media {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--cu-radius-md);
+  background: var(--cu-destructive-subtle);
+  color: var(--cu-destructive-subtle-foreground);
 }

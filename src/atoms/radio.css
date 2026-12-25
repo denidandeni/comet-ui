@@ -26,7 +26,7 @@
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .cu-radio-input:checked {
@@ -51,9 +51,11 @@
 }
 
 .cu-radio-card-title {
+  font-size: var(--cu-text-sm);
+  line-height: 1.25rem;
   font-weight: var(--cu-font-weight-medium);
   color: var(--cu-foreground);
-  margin-bottom: var(--cu-space-xs);
+  margin-bottom: 0.125rem;
   display: flex;
   justify-content: space-between;
 }

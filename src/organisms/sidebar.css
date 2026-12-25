@@ -8,6 +8,7 @@
      </nav>
      <div class="cu-sidebar-footer">...user...</div>
    </aside>
+   Wrap link text in <span class="cu-sidebar-text"> if the shell can collapse to icons.
    Inside .cu-app-shell it collapses to an off-canvas panel below 48rem (see templates/app-shell.css). */
 
 .cu-sidebar {
@@ -15,26 +16,30 @@
   flex-direction: column;
   width: var(--cu-w-sidebar);
   background: var(--cu-surface);
-  border-right: 1px solid var(--cu-border);
+  border-inline-end: 1px solid var(--cu-border);
   font-family: var(--cu-font-family-default);
   color: var(--cu-foreground);
 }
 
 .cu-sidebar-header,
-.cu-sidebar-footer { padding: var(--cu-space-md); }
+.cu-sidebar-footer { padding: var(--cu-space-sm) var(--cu-space-md); }
 .cu-sidebar-header { height: var(--cu-h-header); display: flex; align-items: center; border-bottom: 1px solid var(--cu-border); }
 .cu-sidebar-footer { margin-top: auto; border-top: 1px solid var(--cu-border); }
 
 .cu-sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: var(--cu-space-xs);
-  padding: var(--cu-space-md);
+  gap: 0.125rem;
+  padding: var(--cu-space-sm);
   overflow-y: auto;
 }
 
 .cu-sidebar-group {
-  margin: var(--cu-space-md) 0 var(--cu-space-xs);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 2rem;
+  margin: var(--cu-space-sm) 0 0;
   padding: 0 var(--cu-space-sm);
   font-size: var(--cu-text-xs);
   font-weight: var(--cu-font-weight-medium);
@@ -46,16 +51,18 @@
   display: flex;
   align-items: center;
   gap: var(--cu-space-sm);
-  padding: var(--cu-space-sm);
+  flex-shrink: 0;
+  height: 2rem;
+  padding: 0 var(--cu-space-sm);
   border: 0;
-  border-radius: var(--cu-radius-md);
+  border-radius: calc(var(--cu-radius) * 0.8);
   background: transparent;
   color: var(--cu-muted-foreground);
   font: inherit;
   font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-regular);
   text-decoration: none;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
@@ -63,8 +70,9 @@
 .cu-sidebar-link.is-active,
 .cu-sidebar-link[aria-current="page"] { background: var(--cu-muted); color: var(--cu-foreground); font-weight: var(--cu-font-weight-medium); }
 .cu-sidebar-link:focus-visible { outline: 2px solid var(--cu-ring); outline-offset: -2px; }
+.cu-sidebar-link .cu-icon { width: 1rem; height: 1rem; }
 .cu-sidebar-badge {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0 var(--cu-space-sm);
   border-radius: var(--cu-radius-round);
   background: var(--cu-primary);
@@ -72,3 +80,5 @@
   font-size: var(--cu-text-xs);
   font-weight: var(--cu-font-weight-medium);
 }
+
+.cu-sidebar-divider { flex-shrink: 0; height: 1px; margin: var(--cu-space-sm); border: 0; background: var(--cu-border); }

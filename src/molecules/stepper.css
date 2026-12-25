@@ -1,0 +1,70 @@
+/* Molecule: Stepper
+   <ol class="cu-stepper">
+     <li class="cu-step is-done"><span class="cu-step-label">Account</span></li>
+     <li class="cu-step" aria-current="step"><span class="cu-step-label">Profile</span></li>
+     <li class="cu-step"><span class="cu-step-label">Review</span></li>
+   </ol>
+   Numbers come from CSS. For a small "stage 4 of 6" in a table cell, use the segments:
+   <span class="cu-step-meter" style="--cu-value: 4; --cu-max: 6" role="img" aria-label="Stage 4 of 6"></span> */
+
+.cu-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cu-step;
+}
+
+.cu-step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  counter-increment: cu-step;
+  font-size: var(--cu-text-sm);
+  line-height: 1.25rem;
+  text-align: center;
+  color: var(--cu-muted-foreground);
+}
+
+.cu-step::before {
+  content: counter(cu-step);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--cu-border);
+  border-radius: 50%;
+  background: var(--cu-surface);
+  font-size: var(--cu-text-xs);
+  font-weight: var(--cu-font-weight-medium);
+}
+
+.cu-step + .cu-step::after {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: calc(50% + 1rem);
+  inset-inline-start: calc(-50% + 1rem);
+  height: 1px;
+  background: var(--cu-border);
+}
+
+.cu-step.is-done,
+.cu-step[aria-current="step"] { color: var(--cu-foreground); }
+.cu-step.is-done::before { content: '\2713'; border-color: var(--cu-primary); background: var(--cu-primary); color: var(--cu-primary-foreground); }
+.cu-step[aria-current="step"]::before { border-color: var(--cu-primary); box-shadow: 0 0 0 3px var(--cu-focus-halo); color: var(--cu-foreground); }
+.cu-step.is-done + .cu-step::after { background: var(--cu-primary); }
+.cu-step-label { font-weight: var(--cu-font-weight-medium); }
+
+.cu-step-meter {
+  display: block;
+  width: 5rem;
+  height: 0.25rem;
+  background: linear-gradient(to right, var(--cu-primary) calc(var(--cu-value, 0) / var(--cu-max, 1) * 100%), var(--cu-border) 0);
+  -webkit-mask: linear-gradient(to right, black calc(100% - 2px), transparent 0) 0 0 / calc((100% + 2px) / var(--cu-max, 1)) 100%;
+  mask: linear-gradient(to right, black calc(100% - 2px), transparent 0) 0 0 / calc((100% + 2px) / var(--cu-max, 1)) 100%;
+}

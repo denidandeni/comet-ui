@@ -5,12 +5,12 @@
   display: flex;
   justify-content: center;
   gap: var(--cu-space-sm);
-  margin: var(--cu-space-lg) 0;
+  margin: var(--cu-space-md) 0;
 }
 
 .cu-otp-input {
-  width: 48px;
-  height: 56px;
+  width: var(--cu-h-btn);
+  height: var(--cu-h-btn);
   font-size: var(--cu-text-sm);
   text-align: center;
   border: 1px solid var(--cu-border);

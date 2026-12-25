@@ -27,13 +27,13 @@ With a bundler: `import 'comet-ui/comet.min.css'; import 'comet-ui/comet.min.js'
 
 | File | What it is | Size (min / gzip) |
 | --- | --- | --- |
-| `comet.min.css` | Everything: tokens, components, utilities | 95 kB / 15 kB |
-| `core.min.css` | Foundation only: tokens, reset, typography, layout, utilities. Budget 30 kB | 24 kB / 4 kB |
-| `components.min.css` | Components and templates only | 60 kB / 10 kB |
+| `comet.min.css` | Everything: tokens, components, utilities | 135 kB / 21 kB |
+| `core.min.css` | Foundation only: tokens, reset, typography, layout, utilities. Budget 30 kB | 26 kB / 5 kB |
+| `components.min.css` | Components and templates only | 98 kB / 15 kB |
 | `brands/<name>.css` | One brand each (already inside `comet.min.css`) | 1 kB |
-| `comet.min.js` | Behaviour (table, toast, datepicker, tabs...) | 26 kB |
+| `comet.min.js` | Behaviour (table, toast, datepicker, tabs...) | 43 kB |
 | `tailwind.css` | Tailwind v4 preset: `@import "comet-ui/tailwind.css"` | 3 kB |
-| `llms.txt` | Guide for AI agents, generated from the tokens | 16 kB |
+| `llms.txt` | Guide for AI agents, generated from the tokens | 34 kB |
 
 `npm run build` creates `dist/`. Source files are plain CSS, so `index.css` also works with no build step.
 
@@ -78,9 +78,30 @@ Most components are CSS only. These need `src/comet.js` (no dependencies, no bui
 | File upload | `data-cu-file-upload` | Type, size and count validation, file list |
 | Drawer, Dialog | `data-cu-open`, `data-cu-close` | Open and close native `<dialog>` |
 | Alert, Toast | `data-cu-dismiss` | Dismiss |
-| Checkbox, Spinner, Skeleton, Progress, Empty state, Stats card | none | CSS only |
+| Popover | `popovertarget`, `data-cu-placement` | Places it by its button and flips it when there is no room |
+| Context menu | `data-cu-context-menu` | Opens at the pointer, `cu:select` event |
+| Menubar | `data-cu-menubar` | Arrow keys, opens on hover once one menu is open |
+| Carousel | `data-cu-carousel` | Buttons, dots, arrow keys, `cu:slide` event |
+| Resizable | `data-cu-resizable` | Drag or arrow keys, `cu:resize` event |
+| Code block | `data-cu-copy` | Copies the code |
+| Calendar | `data-cu-datepicker data-cu-inline` | The datepicker, always open |
+| Message scroller | `data-cu-message-scroller` | Follows new messages, `CometUI.scroller(el)` |
+| Questionnaire | `data-cu-questionnaire` | One question at a time, `cu:questionnaire` event |
+| Command | `data-cu-command`, `data-cu-hotkey` | Filter, arrow keys, `cu:command` event |
+| Toggle | `data-cu-toggle`, `data-cu-toggle-group` | `aria-pressed`, `cu:toggle` event |
+| Slider | `.cu-slider` | Fills the track up to the value |
+| App shell | `data-cu-shell-collapse` | Collapses the sidebar to icons |
+| Hover card, Collapsible, Item, Scroll area, Stepper, Chart, Checkbox, Spinner, Skeleton, Progress, Empty state, Stats card | none | CSS only |
 
 Call `CometUI.init(container)` after inserting markup dynamically.
+
+## Compared with shadcn/ui
+
+Comet UI has an equivalent for all 66 components on ui.shadcn.com (checked 10 November 2026), all without React. The full mapping is on the "shadcn/ui coverage" page of the docs.
+
+Small charts are plain HTML. For axes and tooltips, `.cu-chart` themes [TanStack Charts](https://tanstack.com/charts) (optional, `npm install @tanstack/charts`). Direction is the `dir` attribute.
+
+Only in Comet UI: Searchbar, Quantity input, File upload, Stats card, Radio card, Segmented control, Stepper, and the App shell, Auth and Settings templates.
 
 ## Themes and brands
 

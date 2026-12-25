@@ -1,0 +1,121 @@
+/* Molecule: Chart. Two ways to draw one.
+
+   1. Small charts in plain HTML, for a dashboard card: columns, donut, legend. No library.
+   2. Charts with axes, tooltips or live data: TanStack Charts (@tanstack/charts, an optional peer
+      dependency). Wrap it in .cu-chart and it follows the theme and brand:
+   <figure class="cu-chart">
+     <figcaption class="cu-chart-header"><span class="cu-chart-title">Revenue</span><span class="cu-chart-description">January to June</span></figcaption>
+     <div class="cu-chart-canvas" id="revenue"></div>
+   </figure>
+   Leave fill and stroke unset, or use var(--cu-chart-2), so a theme change needs no rebuild.
+   .cu-chart-plain removes the frame, for use inside a card.
+
+   Columns, one series, value above each bar:
+   <ul class="cu-chart-columns">
+     <li class="cu-chart-column" style="--cu-value: 3; --cu-max: 3"><span class="cu-chart-value">3</span><span class="cu-chart-bar"></span><span class="cu-chart-label">Intake</span></li>
+   </ul>
+
+   Donut, up to five parts. --cu-size is the share in percent, --cu-from is where it starts:
+   <div class="cu-chart-donut">
+     <svg viewBox="0 0 100 100" aria-hidden="true">
+       <circle class="cu-chart-arc" cx="50" cy="50" r="42" pathLength="100" style="--cu-from: 0; --cu-size: 60; --cu-series: var(--cu-chart-1)"/>
+     </svg>
+     <div class="cu-chart-center"><span class="cu-chart-total">14</span><span class="cu-chart-label">Files</span></div>
+   </div>
+
+   Legend, always next to a donut because it carries names and values:
+   <ul class="cu-chart-legend"><li style="--cu-series: var(--cu-chart-1)">AJB <span class="cu-chart-value">4</span></li></ul> */
+
+.cu-chart-columns {
+  display: flex;
+  height: 12rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cu-chart-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* 2.75rem is the room taken by the value and the label */
+.cu-chart-bar {
+  width: 100%;
+  max-width: 1.5rem;
+  height: calc((100% - 2.75rem) * var(--cu-value, 0) / var(--cu-max, 1));
+  border-radius: 4px 4px 0 0;
+  background: var(--cu-series, var(--cu-chart-1));
+}
+
+.cu-chart-column .cu-chart-value { margin-bottom: 0.25rem; line-height: 1rem; }
+.cu-chart-column .cu-chart-label { width: 100%; padding-top: 0.5rem; border-top: 1px solid var(--cu-border); line-height: 1rem; text-align: center; }
+
+.cu-chart-value { font-size: var(--cu-text-sm); font-weight: var(--cu-font-weight-medium); font-variant-numeric: tabular-nums; color: var(--cu-foreground); }
+.cu-chart-label { font-size: var(--cu-text-xs); color: var(--cu-muted-foreground); }
+
+.cu-chart-donut { position: relative; width: 10rem; max-width: 100%; aspect-ratio: 1; }
+.cu-chart-donut svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.cu-chart-arc {
+  fill: none;
+  stroke: var(--cu-series, var(--cu-chart-1));
+  stroke-width: 12;
+  stroke-dasharray: calc((var(--cu-size, 0) - 0.8) * 1px) 100px;
+  stroke-dashoffset: calc(var(--cu-from, 0) * -1px);
+  transition: opacity 0.15s;
+}
+.cu-chart-donut svg:hover .cu-chart-arc:not(:hover) { opacity: 0.35; }
+
+.cu-chart-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.cu-chart-total { font-size: var(--cu-text-2xl); font-weight: var(--cu-font-weight-semibold); line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.cu-chart-legend { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: var(--cu-text-sm); line-height: 1.25rem; color: var(--cu-foreground); }
+.cu-chart-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.cu-chart-legend li::before { content: ''; flex-shrink: 0; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--cu-series, var(--cu-chart-1)); }
+.cu-chart-legend .cu-chart-value { margin-inline-start: auto; }
+
+/* TanStack Charts wrapper */
+.cu-chart {
+  margin: 0;
+  padding: var(--cu-space-md);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-lg);
+  background: var(--cu-surface);
+  color: var(--cu-muted-foreground);
+  font-size: var(--cu-text-xs);
+
+  --ts-chart-1: var(--cu-chart-1);
+  --ts-chart-2: var(--cu-chart-2);
+  --ts-chart-3: var(--cu-chart-3);
+  --ts-chart-4: var(--cu-chart-4);
+  --ts-chart-5: var(--cu-chart-5);
+  --ts-chart-6: var(--cu-muted-foreground); /* a sixth series is "Other" */
+  --ts-chart-tooltip-background: var(--cu-surface);
+  --ts-chart-tooltip-color: var(--cu-foreground);
+  --ts-chart-tooltip-border: 1px solid var(--cu-border);
+  --ts-chart-tooltip-border-radius: var(--cu-radius-md);
+  --ts-chart-tooltip-shadow: var(--cu-shd-pop);
+  --ts-chart-tooltip-padding: 0.375rem 0.625rem;
+  --ts-chart-tooltip-active-row-background: var(--cu-muted);
+  --ts-chart-focus-fill: var(--cu-surface);
+}
+
+.cu-chart-plain { padding: 0; border: 0; background: transparent; }
+.cu-chart-header { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.cu-chart-title { margin: 0; color: var(--cu-foreground); font-size: var(--cu-text-base); font-weight: var(--cu-font-weight-medium); line-height: 1.375; }
+.cu-chart-description { margin: 0; font-size: var(--cu-text-sm); line-height: 1.25rem; }
+.cu-chart-canvas { width: 100%; min-width: 0; }
+.cu-chart-canvas svg { display: block; max-width: 100%; }

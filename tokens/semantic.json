@@ -193,6 +193,41 @@
     },
     "$description": "Warning text on warning-subtle or surface"
   },
+  "chart-1": {
+    "$value": {
+      "light": "{color.chart.1.light}",
+      "dark": "{color.chart.1.dark}"
+    },
+    "$description": "Chart series 1. Use the five in order, never cycled"
+  },
+  "chart-2": {
+    "$value": {
+      "light": "{color.chart.2.light}",
+      "dark": "{color.chart.2.dark}"
+    },
+    "$description": "Chart series 2. Use the five in order, never cycled"
+  },
+  "chart-3": {
+    "$value": {
+      "light": "{color.chart.3.light}",
+      "dark": "{color.chart.3.dark}"
+    },
+    "$description": "Chart series 3. Use the five in order, never cycled"
+  },
+  "chart-4": {
+    "$value": {
+      "light": "{color.chart.4.light}",
+      "dark": "{color.chart.4.dark}"
+    },
+    "$description": "Chart series 4. Use the five in order, never cycled"
+  },
+  "chart-5": {
+    "$value": {
+      "light": "{color.chart.5.light}",
+      "dark": "{color.chart.5.dark}"
+    },
+    "$description": "Chart series 5. Use the five in order, never cycled"
+  },
   "overlay": {
     "$value": {
       "light": "rgba(2, 6, 23, 0.4)",

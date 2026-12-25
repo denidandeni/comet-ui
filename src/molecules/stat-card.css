@@ -35,7 +35,7 @@
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: var(--cu-radius-md);
+  border-radius: var(--cu-radius-sm);
   background-color: var(--cu-muted);
   color: var(--cu-muted-foreground);
 }
@@ -61,7 +61,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.125rem 0.5rem;
+  height: 1.25rem;
+  padding: 0 0.375rem;
   border-radius: var(--cu-radius-round);
   font-weight: var(--cu-font-weight-medium);
   background-color: var(--cu-muted);
@@ -81,3 +82,5 @@
 .cu-stat-hint {
   color: var(--cu-muted-foreground);
 }
+
+.cu-stat-icon .cu-icon { width: 1rem; height: 1rem; }

@@ -1,0 +1,54 @@
+/* Molecule: Item. One row of media, text and actions: lists, settings, activity.
+   <div class="cu-item-list">
+     <div class="cu-item">
+       <span class="cu-item-media"><svg class="cu-icon">...</svg></span>
+       <div class="cu-item-content">
+         <p class="cu-item-title">Backup finished</p>
+         <p class="cu-item-description">2 minutes ago</p>
+       </div>
+       <div class="cu-item-actions"><button class="cu-btn cu-btn-outline cu-btn-sm">View</button></div>
+     </div>
+   </div>
+   Modifiers: -outline, -muted, -sm. Works on <a> too. .cu-item-list draws dividers between rows. */
+
+.cu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--cu-radius-md);
+  color: var(--cu-foreground);
+  font-size: var(--cu-text-sm);
+  text-decoration: none;
+}
+
+a.cu-item { transition: background 0.15s; }
+a.cu-item:hover { background: var(--cu-muted); }
+a.cu-item:focus-visible { outline: 2px solid var(--cu-ring); outline-offset: -2px; }
+
+.cu-item-outline { border-color: var(--cu-border); }
+.cu-item-muted { background: color-mix(in srgb, var(--cu-muted) 50%, transparent); }
+.cu-item-sm { gap: 0.5rem; padding: 0.5rem 0.625rem; }
+
+.cu-item-media {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  align-self: flex-start;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--cu-radius-md);
+  background: var(--cu-muted);
+  color: var(--cu-muted-foreground);
+}
+.cu-item-media .cu-icon { width: 1rem; height: 1rem; }
+
+.cu-item-content { flex: 1; min-width: 0; }
+.cu-item-title { margin: 0; font-weight: var(--cu-font-weight-medium); line-height: 1.375; }
+.cu-item-description { margin: 0.125rem 0 0; color: var(--cu-muted-foreground); line-height: 1.25rem; }
+.cu-item-actions { display: flex; flex-shrink: 0; align-items: center; gap: 0.5rem; }
+
+.cu-item-list { display: flex; flex-direction: column; }
+.cu-item-list > .cu-item { border-radius: 0; }
+.cu-item-list > .cu-item + .cu-item { border-top-color: var(--cu-border); }
