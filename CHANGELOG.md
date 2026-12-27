@@ -16,6 +16,8 @@ Sizes now follow shadcn/ui. The rules and every old and new size are in `docs/co
 - **Card:** `cu-card-header`, `-title`, `-description`, `-action`, `-footer`, `cu-card-sm`, `cu-card-brand`.
 - **Others:** avatar sizes and `cu-avatar-group`, `cu-badge-warning`, `cu-badge-danger`, `cu-dropdown-label`, `cu-dropdown-shortcut`, `cu-dialog-title`, `cu-dialog-description`, `cu-dialog-lg`, `cu-tooltip-end`.
 - **App shell:** `cu-app-shell-inset` puts the content on a raised panel, and `data-cu-shell-collapse` shrinks the sidebar to icons.
+- **Templates:** `cu-shell-glass` (floating frosted glass sidebar + flat rounded content panel with collapsible icon rail and user role footer) and `dashboard.css` (`cu-page-header`, `cu-period-bar`, interactive `cu-kpi-card`, flat `cu-table-flat`, `cu-status-inline`, `cu-activity-list`, floating seamless `cu-sidesheet`, and vertical `cu-dialog-seamless`), plus a live interactive example at `docs/examples/dashboard-modern.html`.
+- **Segmented control:** `.cu-segmented-btn` supports `<button role="tab">` items alongside radio inputs at uniform 14px (`--cu-text-sm`) typography.
 - **Tokens:** `--cu-chart-1` to `--cu-chart-5`, checked for contrast and colour blindness in light and dark.
 - **comet.js:** popover placement, menu keyboard navigation, `data-cu-copy`, `data-cu-hotkey`, and the events `cu:toggle`, `cu:select`, `cu:command`, `cu:slide`, `cu:resize`, `cu:copy`, `cu:question`, `cu:questionnaire`.
 - **Docs site:** `npm run deploy:docs` publishes it to Cloudflare (`wrangler.jsonc`).

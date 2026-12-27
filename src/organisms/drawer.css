@@ -94,7 +94,7 @@ dialog.cu-drawer.cu-drawer-bottom[open] { transform: none; }
   margin: 0;
   font-family: var(--cu-font-family-heading);
   font-size: var(--cu-text-base);
-  font-weight: var(--cu-font-weight-medium);
+  font-weight: var(--cu-font-weight-semibold);
 }
 
 .cu-drawer-close {

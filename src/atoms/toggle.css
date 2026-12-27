@@ -34,7 +34,7 @@
 .cu-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .cu-toggle-outline { border-color: var(--cu-border); }
-.cu-toggle-sm { min-width: 1.75rem; height: 1.75rem; font-size: 0.8rem; }
+.cu-toggle-sm { min-width: 1.75rem; height: 1.75rem; }
 .cu-toggle-lg { min-width: 2.25rem; height: 2.25rem; padding: 0 0.625rem; }
 
 .cu-toggle-group { display: inline-flex; gap: 0.125rem; }

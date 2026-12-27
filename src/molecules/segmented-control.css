@@ -44,3 +44,44 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Button-based segmented control item (<button role="tab" aria-selected="true">) */
+.cu-segmented-btn {
+  border: 0;
+  background: transparent;
+  color: var(--cu-muted-foreground);
+  font-family: inherit;
+  font-size: var(--cu-text-sm);
+  font-weight: var(--cu-font-weight-medium);
+  line-height: 1.25rem;
+  padding: 3px 10px;
+  border-radius: calc(var(--cu-radius-md) - 3px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease-out;
+}
+
+.cu-segmented-btn:hover {
+  color: var(--cu-foreground);
+}
+
+.cu-segmented-btn:active {
+  transform: scale(0.97);
+}
+
+.cu-segmented-btn.is-active,
+.cu-segmented-btn[aria-selected="true"] {
+  background-color: var(--cu-surface);
+  color: var(--cu-foreground);
+  box-shadow: var(--cu-shd-btn);
+}
+
+.cu-segmented-btn:focus-visible {
+  outline: 2px solid var(--cu-ring);
+  outline-offset: 2px;
+}
+
+.cu-segmented-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -45,7 +45,7 @@
   margin: 0 calc(var(--cu-space-md) * -1) calc(var(--cu-space-md) * -1);
   padding: var(--cu-space-md);
   border-top: 1px solid var(--cu-border);
-  background: color-mix(in srgb, var(--cu-muted) 50%, transparent);
+  background: transparent;
 }
 
 .cu-dialog-media {

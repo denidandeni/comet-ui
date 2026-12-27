@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-cu-brand="ocean">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Dashboard Template | Comet UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+    <script>
+        try {
+            var r = document.documentElement, t = localStorage.getItem('cu-theme'), b = localStorage.getItem('cu-brand');
+            if (t) r.setAttribute('data-cu-theme', t);
+            if (b) r.setAttribute('data-cu-brand', b);
+        } catch (e) {}
+    </script>
+    <style>
+        :root, [data-cu-brand] {
+            --cu-font-family-default: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --cu-font-family-heading: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .tpl-row-click { cursor: pointer; }
+        .tpl-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cu-space-md); }
+        .tpl-meta-label { display: block; font-size: var(--cu-text-xs); color: var(--cu-subtle-foreground); margin-bottom: 2px; }
+        .tpl-meta-val { font-size: var(--cu-text-sm); font-weight: var(--cu-font-weight-medium); color: var(--cu-foreground); }
+    </style>
+</head>
+<body>
+<div class="cu-app-shell cu-shell-glass" data-cu-shell>
+  <!-- Reusable Floating Frosted Glass Sidebar Template -->
+  <aside class="cu-sidebar" id="shell-sidebar" aria-label="Main navigation">
+    <div class="cu-sidebar-brand">
+      <a class="cu-sidebar-brand-link" href="#">
+        <span class="cu-sidebar-mark" aria-hidden="true">CU</span>
+        <span class="cu-sidebar-brand-name cu-sidebar-text">Comet Studio</span>
+      </a>
+      <button
+        type="button"
+        class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm cu-shell-collapse-btn"
+        data-cu-shell-collapse
+        aria-controls="shell-sidebar"
+        aria-expanded="true"
+        aria-label="Collapse sidebar"
+        title="Collapse sidebar"
+      >
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+    </div>
+
+    <nav class="cu-sidebar-nav">
+      <a class="cu-sidebar-link is-active" href="#" aria-current="page" title="Overview">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        <span class="cu-sidebar-text">Overview</span>
+      </a>
+      <a class="cu-sidebar-link" href="#records" title="Projects">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span class="cu-sidebar-text">Projects</span>
+      </a>
+      <a class="cu-sidebar-link" href="#activity" title="Activity">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span class="cu-sidebar-text">Activity</span>
+      </a>
+
+      <p class="cu-sidebar-group">Workspace</p>
+      <a class="cu-sidebar-link" href="settings.html" title="Settings">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span class="cu-sidebar-text">Settings</span>
+      </a>
+      <a class="cu-sidebar-link" href="../index.html" title="Documentation">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="cu-sidebar-text">Docs</span>
+      </a>
+    </nav>
+
+    <div class="cu-sidebar-footer">
+      <div class="cu-sidebar-user">
+        <span class="cu-avatar" aria-hidden="true">BS</span>
+        <div class="cu-sidebar-user-meta cu-sidebar-text">
+          <span class="cu-sidebar-user-name">Budi Santoso</span>
+          <span class="cu-sidebar-user-role">Super Admin</span>
+        </div>
+        <button
+          type="button"
+          class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm cu-sidebar-user-action"
+          id="tpl-theme-toggle"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Flat Content Panel -->
+  <div class="cu-app-shell-main">
+    <header class="cu-app-shell-header cu-shell-mobile-bar">
+      <button type="button" class="cu-app-shell-toggle" data-cu-shell-toggle aria-controls="shell-sidebar" aria-expanded="false" aria-label="Open menu">
+        <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <span class="cu-sidebar-brand-name">Comet Studio</span>
+    </header>
+
+    <main class="cu-app-shell-content">
+      <!-- Clean Page Header (title left, max-2-word CTAs right) -->
+      <header class="cu-page-header">
+        <h1 class="cu-page-title">Dashboard Overview</h1>
+        <div class="cu-page-actions">
+          <button type="button" class="cu-btn cu-btn-outline" id="tpl-export-btn">Export CSV</button>
+          <button type="button" class="cu-btn cu-btn-primary" data-cu-open="tpl-create-dialog">New Record</button>
+        </div>
+      </header>
+
+      <!-- Precision Period Bar (segmented range anchored on the right) -->
+      <div class="cu-period-bar" aria-label="Reporting period">
+        <h2 class="cu-period-title" id="tpl-period-heading">December 2026</h2>
+        <div class="cu-period-controls">
+          <button type="button" class="cu-btn cu-btn-ghost cu-btn-sm" id="tpl-period-today" hidden>This Month</button>
+          <div class="cu-period-stepper" id="tpl-period-stepper">
+            <button type="button" class="cu-period-step-btn" id="tpl-period-prev" aria-label="Previous period">
+              <svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="cu-period-current" id="tpl-period-current">December 2026</span>
+            <button type="button" class="cu-period-step-btn" id="tpl-period-next" aria-label="Next period">
+              <svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="cu-segmented-control" role="tablist" aria-label="Period range">
+            <button type="button" class="cu-segmented-btn is-active" role="tab" aria-selected="true" data-period-mode="MONTH">Monthly</button>
+            <button type="button" class="cu-segmented-btn" role="tab" aria-selected="false" data-period-mode="YEAR">Yearly</button>
+            <button type="button" class="cu-segmented-btn" role="tab" aria-selected="false" data-period-mode="ALL">All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive KPI Metric Grid -->
+      <section class="cu-kpi-grid" aria-label="Key metrics">
+        <button type="button" class="cu-kpi-card cu-kpi-interactive" data-kpi-filter="ALL" aria-pressed="true">
+          <div class="cu-kpi-info">
+            <span class="cu-kpi-label">Active Records</span>
+            <span class="cu-kpi-value" id="kpi-total">6</span>
+            <span class="cu-kpi-hint">Across all teams</span>
+          </div>
+          <span class="cu-kpi-visual" aria-hidden="true">
+            <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="cu-kpi-card cu-kpi-interactive" data-kpi-filter="In Review" aria-pressed="false">
+          <div class="cu-kpi-info">
+            <span class="cu-kpi-label">In Review</span>
+            <span class="cu-kpi-value" id="kpi-review">2</span>
+            <span class="cu-kpi-hint">Awaiting sign-off</span>
+          </div>
+          <span class="cu-kpi-visual" aria-hidden="true">
+            <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="cu-kpi-card cu-kpi-interactive" data-kpi-filter="Completed" aria-pressed="false">
+          <div class="cu-kpi-info">
+            <span class="cu-kpi-label">Completed</span>
+            <span class="cu-kpi-value" id="kpi-done">2</span>
+            <span class="cu-kpi-hint">Verified &amp; archived</span>
+          </div>
+          <span class="cu-kpi-visual" aria-hidden="true">
+            <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="cu-kpi-card cu-kpi-interactive" data-kpi-filter="Attention" aria-pressed="false">
+          <div class="cu-kpi-info">
+            <span class="cu-kpi-label">Needs Attention</span>
+            <span class="cu-kpi-value" id="kpi-attention">2</span>
+            <span class="cu-kpi-hint">Due within 48 hours</span>
+          </div>
+          <span class="cu-kpi-visual" aria-hidden="true">
+            <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>
+          </span>
+        </button>
+      </section>
+
+      <!-- Full-Width Priority Table (flat borderless outer container) -->
+      <section class="cu-section-card cu-mb-lg" id="records" aria-label="Priority records">
+        <div class="cu-section-header">
+          <h2 class="cu-section-title">Priority Records</h2>
+          <div class="cu-toolbar-group">
+            <div class="cu-searchbar" style="width:15rem">
+              <svg class="cu-icon cu-searchbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" class="cu-input cu-searchbar-input" id="tpl-search" placeholder="Filter records..." aria-label="Filter records">
+              <button type="button" class="cu-searchbar-clear" aria-label="Clear search"><svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </div>
+            <div class="cu-segmented-control" role="tablist" aria-label="Category filter">
+              <button type="button" class="cu-segmented-btn is-active" role="tab" aria-selected="true" data-cat-filter="ALL">All</button>
+              <button type="button" class="cu-segmented-btn" role="tab" aria-selected="false" data-cat-filter="Legal">Legal</button>
+              <button type="button" class="cu-segmented-btn" role="tab" aria-selected="false" data-cat-filter="Property">Property</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cu-table-wrap cu-table-flat">
+          <div class="cu-table-scroll">
+            <table class="cu-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Title &amp; Owner</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th class="cu-table-num">Value</th>
+                </tr>
+              </thead>
+              <tbody id="tpl-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Single-Line Recent Activity -->
+      <section class="cu-section-card" id="activity" aria-label="Recent activity">
+        <div class="cu-section-header">
+          <h2 class="cu-section-title">Recent Activity</h2>
+        </div>
+        <ul class="cu-activity-list">
+          <li class="cu-activity-row">
+            <div class="cu-activity-main">
+              <span class="cu-activity-title">Draft approved for Kemang Timur Residence</span>
+              <span class="cu-activity-meta">Siti Rahmawati · REC-2026-014</span>
+            </div>
+            <span class="cu-activity-time">12m ago</span>
+          </li>
+          <li class="cu-activity-row">
+            <div class="cu-activity-main">
+              <span class="cu-activity-title">Supporting documents verified for PT Nusantara Logistik</span>
+              <span class="cu-activity-meta">Dimas Pratama · REC-2026-011</span>
+            </div>
+            <span class="cu-activity-time">1h ago</span>
+          </li>
+          <li class="cu-activity-row">
+            <div class="cu-activity-main">
+              <span class="cu-activity-title">Monthly compliance export generated</span>
+              <span class="cu-activity-meta">Budi Santoso · Super Admin</span>
+            </div>
+            <span class="cu-activity-time">3h ago</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Seamless Floating Sidesheet Inspector -->
+<dialog class="cu-drawer cu-sidesheet" id="tpl-sidesheet" aria-labelledby="tpl-sheet-title">
+  <div class="cu-drawer-header">
+    <h2 class="cu-drawer-title" id="tpl-sheet-title">Record Detail</h2>
+    <button type="button" class="cu-drawer-close" data-cu-close aria-label="Close">
+      <svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="cu-drawer-body">
+    <div class="cu-flex-col cu-gap-lg">
+      <div>
+        <span class="cu-badge cu-badge-brand" id="sheet-category">Property</span>
+        <h3 class="cu-h3 cu-mt-sm" id="sheet-name">—</h3>
+      </div>
+      <div class="tpl-meta-grid">
+        <div><span class="tpl-meta-label">Reference</span><span class="tpl-meta-val" id="sheet-ref">—</span></div>
+        <div><span class="tpl-meta-label">Owner</span><span class="tpl-meta-val" id="sheet-owner">—</span></div>
+        <div><span class="tpl-meta-label">Status</span><span class="tpl-meta-val" id="sheet-status">—</span></div>
+        <div><span class="tpl-meta-label">Value</span><span class="tpl-meta-val" id="sheet-value">—</span></div>
+      </div>
+      <p class="cu-small">Click any row in the priority table to inspect details without losing context.</p>
+    </div>
+  </div>
+  <div class="cu-drawer-footer">
+    <button type="button" class="cu-btn cu-btn-primary" id="sheet-approve-btn">Mark Completed</button>
+  </div>
+</dialog>
+
+<!-- Seamless Single-Column Create Modal -->
+<dialog class="cu-dialog cu-dialog-seamless" id="tpl-create-dialog" aria-labelledby="tpl-create-title">
+  <div class="cu-dialog-seamless-header">
+    <h2 class="cu-dialog-title" id="tpl-create-title">New Record</h2>
+    <button type="button" class="cu-drawer-close" data-cu-close aria-label="Close">
+      <svg class="cu-icon cu-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <form id="tpl-create-form">
+    <div class="cu-dialog-seamless-body">
+      <div class="cu-form-stack">
+        <div class="cu-field">
+          <label class="cu-label" for="new-title">Record Title <span class="cu-field-required" aria-hidden="true">*</span></label>
+          <input class="cu-input" id="new-title" required placeholder="e.g. Property Transfer — Sudirman">
+        </div>
+        <div class="cu-field">
+          <label class="cu-label" for="new-owner">Client / Owner <span class="cu-field-required" aria-hidden="true">*</span></label>
+          <input class="cu-input" id="new-owner" required placeholder="Full name or organization">
+        </div>
+        <div class="cu-field">
+          <label class="cu-label" for="new-cat">Category</label>
+          <select class="cu-select" id="new-cat">
+            <option value="Property">Property</option>
+            <option value="Legal">Legal</option>
+          </select>
+        </div>
+        <div class="cu-field">
+          <label class="cu-label" for="new-val">Estimated Value</label>
+          <input class="cu-input" id="new-val" placeholder="Rp 12.500.000">
+        </div>
+      </div>
+    </div>
+    <div class="cu-dialog-seamless-footer">
+      <button type="submit" class="cu-btn cu-btn-primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../../src/comet.js"></script>
+<script>
+  (function () {
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const state = {
+      periodMode: 'MONTH',
+      year: 2026,
+      month: 11,
+      statusFilter: 'ALL',
+      catFilter: 'ALL',
+      search: '',
+      activeId: null,
+      rows: [
+        { id: '1', ref: 'REC-2026-014', title: 'Kemang Timur Residence Transfer', owner: 'Rendra Wijaya', category: 'Property', status: 'In Review', value: 'Rp 12.500.000' },
+        { id: '2', ref: 'REC-2026-013', title: 'PT Nusantara Logistik Incorporation', owner: 'PT Nusantara Logistik', category: 'Legal', status: 'Completed', value: 'Rp 8.000.000' },
+        { id: '3', ref: 'REC-2026-012', title: 'Sudirman Commercial Lease Deed', owner: 'Nadia Kusuma', category: 'Property', status: 'Attention', value: 'Rp 15.000.000' },
+        { id: '4', ref: 'REC-2026-011', title: 'Shareholder Amendment Resolution', owner: 'CV Karya Mandiri', category: 'Legal', status: 'In Review', value: 'Rp 6.500.000' },
+        { id: '5', ref: 'REC-2026-010', title: 'Menteng Land Certificate Split', owner: 'Hendra Gunawan', category: 'Property', status: 'Attention', value: 'Rp 18.200.000' },
+        { id: '6', ref: 'REC-2026-009', title: 'Board Appointment Minutes', owner: 'PT Samudra Jaya', category: 'Legal', status: 'Completed', value: 'Rp 5.500.000' }
+      ]
+    };
+
+    const statusTone = (s) =>
+      s === 'Completed' ? 'cu-status-success' :
+      s === 'In Review' ? 'cu-status-brand' : 'cu-status-warning';
+
+    const tbody = document.getElementById('tpl-table-body');
+    const sheet = document.getElementById('tpl-sidesheet');
+
+    function render() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.rows.filter((r) => {
+        if (state.statusFilter !== 'ALL' && r.status !== state.statusFilter) return false;
+        if (state.catFilter !== 'ALL' && r.category !== state.catFilter) return false;
+        if (q && !(r.ref + ' ' + r.title + ' ' + r.owner).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('kpi-total').textContent = String(state.rows.length);
+      document.getElementById('kpi-review').textContent = String(state.rows.filter((r) => r.status === 'In Review').length);
+      document.getElementById('kpi-done').textContent = String(state.rows.filter((r) => r.status === 'Completed').length);
+      document.getElementById('kpi-attention').textContent = String(state.rows.filter((r) => r.status === 'Attention').length);
+
+      tbody.textContent = '';
+      if (!filtered.length) {
+        const emptyRow = document.createElement('tr');
+        emptyRow.className = 'cu-table-empty';
+        const emptyCell = document.createElement('td');
+        emptyCell.colSpan = 5;
+        emptyCell.textContent = 'No records match the current filter.';
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
+        return;
+      }
+
+      filtered.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.className = 'tpl-row-click';
+        tr.dataset.rowId = r.id;
+
+        const tdRef = document.createElement('td');
+        tdRef.className = 'cu-font-mono';
+        tdRef.textContent = r.ref;
+
+        const tdTitle = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = r.title;
+        const ownerDiv = document.createElement('div');
+        ownerDiv.className = 'cu-text-xs cu-text-subtle';
+        ownerDiv.textContent = r.owner;
+        tdTitle.append(strong, ownerDiv);
+
+        const tdCat = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = r.category === 'Property' ? 'cu-badge cu-badge-brand' : 'cu-badge cu-badge-secondary';
+        badge.textContent = r.category;
+        tdCat.appendChild(badge);
+
+        const tdStatus = document.createElement('td');
+        const statusWrap = document.createElement('span');
+        statusWrap.className = 'cu-status-inline ' + statusTone(r.status);
+        const dot = document.createElement('span');
+        dot.className = 'cu-status-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        statusWrap.append(dot, document.createTextNode(r.status));
+        tdStatus.appendChild(statusWrap);
+
+        const tdVal = document.createElement('td');
+        tdVal.className = 'cu-table-num';
+        tdVal.textContent = r.value;
+
+        tr.append(tdRef, tdTitle, tdCat, tdStatus, tdVal);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPeriod() {
+      const heading = document.getElementById('tpl-period-heading');
+      const current = document.getElementById('tpl-period-current');
+      const stepper = document.getElementById('tpl-period-stepper');
+      const todayBtn = document.getElementById('tpl-period-today');
+      const isCurrent = state.periodMode === 'MONTH' && state.year === 2026 && state.month === 11;
+
+      if (state.periodMode === 'ALL') {
+        heading.textContent = 'All Periods';
+        stepper.hidden = true;
+        todayBtn.hidden = true;
+      } else if (state.periodMode === 'YEAR') {
+        heading.textContent = 'Year ' + state.year;
+        current.textContent = String(state.year);
+        stepper.hidden = false;
+        todayBtn.hidden = false;
+      } else {
+        const label = MONTHS[state.month] + ' ' + state.year;
+        heading.textContent = label;
+        current.textContent = label;
+        stepper.hidden = false;
+        todayBtn.hidden = isCurrent;
+      }
+    }
+
+    tbody.addEventListener('click', (e) => {
+      const rowEl = e.target.closest('tr[data-row-id]');
+      if (!rowEl) return;
+      const item = state.rows.find((r) => r.id === rowEl.dataset.rowId);
+      if (!item) return;
+      state.activeId = item.id;
+      document.getElementById('sheet-category').textContent = item.category;
+      document.getElementById('sheet-name').textContent = item.title;
+      document.getElementById('sheet-ref').textContent = item.ref;
+      document.getElementById('sheet-owner').textContent = item.owner;
+      document.getElementById('sheet-status').textContent = item.status;
+      document.getElementById('sheet-value').textContent = item.value;
+      sheet.showModal();
+    });
+
+    document.getElementById('sheet-approve-btn').addEventListener('click', () => {
+      const item = state.rows.find((r) => r.id === state.activeId);
+      if (item) {
+        item.status = 'Completed';
+        render();
+        sheet.close();
+        if (window.CometUI && window.CometUI.toast) {
+          window.CometUI.toast({ title: 'Record completed', description: item.ref + ' marked as Completed.', variant: 'success' });
+        }
+      }
+    });
+
+    document.querySelectorAll('[data-period-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.periodMode = btn.dataset.periodMode;
+        document.querySelectorAll('[data-period-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderPeriod();
+      });
+    });
+
+    document.getElementById('tpl-period-prev').addEventListener('click', () => {
+      if (state.periodMode === 'YEAR') state.year -= 1;
+      else if (state.month === 0) { state.month = 11; state.year -= 1; }
+      else state.month -= 1;
+      renderPeriod();
+    });
+
+    document.getElementById('tpl-period-next').addEventListener('click', () => {
+      if (state.periodMode === 'YEAR') state.year += 1;
+      else if (state.month === 11) { state.month = 0; state.year += 1; }
+      else state.month += 1;
+      renderPeriod();
+    });
+
+    document.getElementById('tpl-period-today').addEventListener('click', () => {
+      state.periodMode = 'MONTH';
+      state.year = 2026;
+      state.month = 11;
+      document.querySelectorAll('[data-period-mode]').forEach((b) => {
+        const active = b.dataset.periodMode === 'MONTH';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderPeriod();
+    });
+
+    document.querySelectorAll('[data-kpi-filter]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = card.dataset.kpiFilter;
+        state.statusFilter = state.statusFilter === next ? 'ALL' : next;
+        document.querySelectorAll('[data-kpi-filter]').forEach((c) => {
+          const active = c.dataset.kpiFilter === state.statusFilter;
+          c.setAttribute('aria-pressed', String(active));
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.catFilter = btn.dataset.catFilter;
+        document.querySelectorAll('[data-cat-filter]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        render();
+      });
+    });
+
+    document.getElementById('tpl-search').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('tpl-create-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      const owner = document.getElementById('new-owner').value.trim();
+      const category = document.getElementById('new-cat').value;
+      const value = document.getElementById('new-val').value.trim() || 'Rp 7.500.000';
+      if (!title || !owner) return;
+      const num = String(15 + state.rows.length).padStart(3, '0');
+      state.rows.unshift({ id: String(Date.now()), ref: 'REC-2026-' + num, title, owner, category, status: 'In Review', value });
+      e.target.reset();
+      document.getElementById('tpl-create-dialog').close();
+      render();
+      if (window.CometUI && window.CometUI.toast) {
+        window.CometUI.toast({ title: 'Record created', description: title + ' added to priority list.', variant: 'success' });
+      }
+    });
+
+    document.getElementById('tpl-export-btn').addEventListener('click', () => {
+      if (window.CometUI && window.CometUI.toast) {
+        window.CometUI.toast({ title: 'CSV exported', description: state.rows.length + ' records prepared.', variant: 'info' });
+      }
+    });
+
+    document.getElementById('tpl-theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-cu-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-cu-theme', next);
+      try { localStorage.setItem('cu-theme', next); } catch (err) {}
+    });
+
+    renderPeriod();
+    render();
+  })();
+</script>
+</body>
+</html>

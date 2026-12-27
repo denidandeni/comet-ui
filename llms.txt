@@ -854,6 +854,20 @@ Auth = centered card on a muted page, for sign in, sign up and reset.
    </main>
 ```
 
+### template: dashboard
+
+```
+Dashboard workspace = clean page header, period bar, interactive KPI cards,
+   flat sections, borderless tables, inline status indicators, and seamless sidesheet/modal helpers.
+   <header class="cu-page-header">
+     <h1 class="cu-page-title">Dashboard Overview</h1>
+     <div class="cu-page-actions">...</div>
+   </header>
+   <section class="cu-kpi-grid">
+     <button type="button" class="cu-kpi-card cu-kpi-interactive">...</button>
+   </section>
+```
+
 ### template: settings
 
 ```
@@ -868,6 +882,45 @@ Settings page = section list on the left, stacked setting cards on the right.
          <div class="cu-settings-fields">...cu-field...</div>
          <footer class="cu-settings-footer"><button class="cu-btn cu-btn-primary">Save</button></footer>
        </section>
+     </div>
+   </div>
+```
+
+### template: sidebar-shell
+
+```
+Sidebar shell (floating frosted glass sidebar + flat rounded content panel)
+   <div class="cu-app-shell cu-shell-glass" data-cu-shell>
+     <aside class="cu-sidebar" id="shell-sidebar" aria-label="Main">
+       <div class="cu-sidebar-brand">
+         <a class="cu-sidebar-brand-link" href="#">
+           <span class="cu-sidebar-mark" aria-hidden="true">CU</span>
+           <span class="cu-sidebar-brand-name cu-sidebar-text">Workspace</span>
+         </a>
+         <button type="button" class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm cu-shell-collapse-btn"
+           data-cu-shell-collapse aria-controls="shell-sidebar" aria-expanded="true" aria-label="Collapse sidebar">...</button>
+       </div>
+       <nav class="cu-sidebar-nav">
+         <a class="cu-sidebar-link is-active" href="#" aria-current="page">...<span class="cu-sidebar-text">Overview</span></a>
+         <p class="cu-sidebar-group">Workspace</p>
+         <a class="cu-sidebar-link" href="#">...<span class="cu-sidebar-text">Projects</span></a>
+       </nav>
+       <div class="cu-sidebar-footer">
+         <div class="cu-sidebar-user">
+           <span class="cu-avatar" aria-hidden="true">BS</span>
+           <div class="cu-sidebar-user-meta cu-sidebar-text">
+             <span class="cu-sidebar-user-name">Budi Santoso</span>
+             <span class="cu-sidebar-user-role">Super Admin</span>
+           </div>
+         </div>
+       </div>
+     </aside>
+     <div class="cu-app-shell-main">
+       <header class="cu-app-shell-header cu-shell-mobile-bar">
+         <button type="button" class="cu-app-shell-toggle" data-cu-shell-toggle aria-controls="shell-sidebar" aria-expanded="false" aria-label="Menu">...</button>
+         <span class="cu-sidebar-brand-name">Workspace</span>
+       </header>
+       <main class="cu-app-shell-content">...</main>
      </div>
    </div>
 ```

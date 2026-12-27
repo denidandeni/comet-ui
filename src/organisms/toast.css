@@ -128,7 +128,7 @@
   color: var(--cu-foreground);
   box-shadow: var(--cu-shd-btn);
   font-family: inherit;
-  font-size: var(--cu-text-xs);
+  font-size: var(--cu-text-sm);
   font-weight: var(--cu-font-weight-medium);
   cursor: pointer;
 }

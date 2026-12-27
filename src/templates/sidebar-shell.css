@@ -1,0 +1,255 @@
+/* Template: Sidebar shell (floating frosted glass sidebar + flat rounded content panel)
+   <div class="cu-app-shell cu-shell-glass" data-cu-shell>
+     <aside class="cu-sidebar" id="shell-sidebar" aria-label="Main">
+       <div class="cu-sidebar-brand">
+         <a class="cu-sidebar-brand-link" href="#">
+           <span class="cu-sidebar-mark" aria-hidden="true">CU</span>
+           <span class="cu-sidebar-brand-name cu-sidebar-text">Workspace</span>
+         </a>
+         <button type="button" class="cu-btn cu-btn-ghost cu-btn-icon cu-btn-sm cu-shell-collapse-btn"
+           data-cu-shell-collapse aria-controls="shell-sidebar" aria-expanded="true" aria-label="Collapse sidebar">...</button>
+       </div>
+       <nav class="cu-sidebar-nav">
+         <a class="cu-sidebar-link is-active" href="#" aria-current="page">...<span class="cu-sidebar-text">Overview</span></a>
+         <p class="cu-sidebar-group">Workspace</p>
+         <a class="cu-sidebar-link" href="#">...<span class="cu-sidebar-text">Projects</span></a>
+       </nav>
+       <div class="cu-sidebar-footer">
+         <div class="cu-sidebar-user">
+           <span class="cu-avatar" aria-hidden="true">BS</span>
+           <div class="cu-sidebar-user-meta cu-sidebar-text">
+             <span class="cu-sidebar-user-name">Budi Santoso</span>
+             <span class="cu-sidebar-user-role">Super Admin</span>
+           </div>
+         </div>
+       </div>
+     </aside>
+     <div class="cu-app-shell-main">
+       <header class="cu-app-shell-header cu-shell-mobile-bar">
+         <button type="button" class="cu-app-shell-toggle" data-cu-shell-toggle aria-controls="shell-sidebar" aria-expanded="false" aria-label="Menu">...</button>
+         <span class="cu-sidebar-brand-name">Workspace</span>
+       </header>
+       <main class="cu-app-shell-content">...</main>
+     </div>
+   </div> */
+
+.cu-shell-glass {
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--cu-brand-200) 28%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--cu-brand-100) 32%, transparent) 0%, transparent 50%),
+    linear-gradient(135deg, var(--cu-background) 0%, var(--cu-muted) 100%);
+  min-height: 100vh;
+}
+
+.cu-shell-glass > .cu-sidebar {
+  background-color: color-mix(in srgb, var(--cu-surface) 74%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-inline-end: 1px solid color-mix(in srgb, var(--cu-surface) 55%, var(--cu-border));
+  transition: width 0.2s ease, transform 0.25s ease;
+}
+
+.cu-shell-glass > .cu-sidebar .cu-sidebar-footer {
+  border-top: 1px solid color-mix(in srgb, var(--cu-border) 55%, transparent);
+}
+
+.cu-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cu-space-xs);
+  padding: 0.875rem 0.75rem 0.75rem;
+  margin-bottom: var(--cu-space-md);
+}
+
+.cu-sidebar-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cu-space-sm);
+  min-width: 0;
+  color: var(--cu-foreground);
+  text-decoration: none;
+}
+
+.cu-sidebar-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--cu-radius-md);
+  background-color: var(--cu-inverse);
+  color: var(--cu-inverse-foreground);
+  font-size: var(--cu-text-xs);
+  font-weight: var(--cu-font-weight-bold);
+  letter-spacing: var(--cu-tracking-wide);
+}
+
+.cu-sidebar-brand-name {
+  font-size: var(--cu-text-sm);
+  font-weight: var(--cu-font-weight-bold);
+  color: var(--cu-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cu-shell-collapse-btn {
+  display: none;
+  flex-shrink: 0;
+}
+
+.cu-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--cu-space-sm);
+  min-width: 0;
+}
+
+.cu-sidebar-user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.cu-sidebar-user-name {
+  font-size: var(--cu-text-sm);
+  font-weight: var(--cu-font-weight-semibold);
+  line-height: 1.25rem;
+  color: var(--cu-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cu-sidebar-user-role {
+  font-size: var(--cu-text-xs);
+  line-height: 1rem;
+  color: var(--cu-subtle-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cu-sidebar-user-action {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.cu-shell-glass .cu-sidebar-link {
+  padding-inline: 0.625rem;
+}
+
+.cu-shell-glass .cu-sidebar-link:hover {
+  background-color: color-mix(in srgb, var(--cu-foreground) 6%, transparent);
+}
+
+.cu-shell-glass .cu-sidebar-link.is-active,
+.cu-shell-glass .cu-sidebar-link[aria-current="page"] {
+  background-color: var(--cu-surface);
+  color: var(--cu-foreground);
+  font-weight: var(--cu-font-weight-medium);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--cu-inverse) 6%, transparent);
+}
+
+.cu-shell-mobile-bar {
+  display: flex;
+}
+
+@media (min-width: 48rem) {
+  .cu-shell-mobile-bar {
+    display: none;
+  }
+
+  .cu-shell-collapse-btn {
+    display: inline-flex;
+  }
+
+  .cu-shell-glass {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--cu-space-sm);
+    padding: var(--cu-space-sm);
+    height: 100vh;
+    overflow: hidden;
+    transition: grid-template-columns 0.2s ease;
+  }
+
+  .cu-shell-glass > .cu-sidebar {
+    position: relative;
+    height: 100%;
+    width: 15rem;
+    border: 1px solid color-mix(in srgb, var(--cu-surface) 55%, var(--cu-border));
+    border-radius: var(--cu-radius-lg);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .cu-shell-glass > .cu-app-shell-main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background-color: var(--cu-surface);
+    border: 1px solid color-mix(in srgb, var(--cu-surface) 55%, var(--cu-border));
+    border-radius: var(--cu-radius-lg);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .cu-shell-glass > .cu-app-shell-main > .cu-app-shell-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--cu-space-lg);
+  }
+
+  /* Collapsed floating icon rail */
+  .cu-shell-glass.is-collapsed {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .cu-shell-glass.is-collapsed > .cu-sidebar {
+    width: 4rem;
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-brand {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.75rem 0.5rem 0.5rem;
+    margin-bottom: var(--cu-space-sm);
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-nav {
+    padding: var(--cu-space-xs) var(--cu-space-sm);
+    align-items: center;
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-link {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-footer {
+    padding: var(--cu-space-sm);
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-user {
+    justify-content: center;
+  }
+
+  .cu-shell-glass.is-collapsed .cu-sidebar-user-action {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-shell-glass,
+  .cu-shell-glass > .cu-sidebar {
+    transition: none;
+  }
+}
